@@ -1,6 +1,6 @@
 {
   "created_utc": "2026-11-29T16:13:59.020599+00:00",
-  "git_commit": "378796ca9886f202947eae97c1e4e63be242f3df",
+  "git_commit": "e2f60654703f78dd1d4f1570a128c29049ee41ae",
   "cohorts_used_for_selection": [
     "GSE63060",
     "GSE63061"
@@ -29,5 +29,9 @@
     "GSE63061_trend": "fab105bc00bccf32663656278ab3dfff22e37cc132b14a3ee302b9d606b2ae33"
   },
   "candidate_table_sha256": "9fe95a77cd68bf2dfeb492d86c2312210b42f1be8be8f5866bccde30ad152ec0",
-  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "git_tag": "freeze-2026-11-30-corrected",
+  "original_freeze_commit": "5221b2cdb546c13376ab1cc3641e82f2cac01870",
+  "original_freeze_tag": "freeze-2026-11-29",
+  "correction": "2026-11-30: MCI contrast se_raw and two-sided meta p corrected. 142 AD candidates and 131 early candidates unchanged; 141/142 remain significant in MCI meta; MCI meta FDR<0.05 changed from 5,734 to 5,693; validation 105 nominal/85 batch-adjusted/75 overlap unchanged."
 }

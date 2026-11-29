@@ -177,7 +177,8 @@ for selection.
   changed from 5,734 to 5,693 genes; independent validation remained 105 nominal and 85
   batch-adjusted (75 overlap). Details in `docs/review_response.md` and
   `tests/test_meta.py`.
-- **Corrected analysis commit/tag:** recorded in the manifest after the final commit.
+- **Corrected analysis commit:** `e2f60654703f78dd1d4f1570a128c29049ee41ae`
+- **Corrected analysis tag:** `freeze-2026-11-30-corrected`
 - **Manifest:** `data/metadata/candidate_freeze_manifest.json`
 
 ## Deviations
