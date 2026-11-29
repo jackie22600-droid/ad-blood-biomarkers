@@ -1,0 +1,160 @@
+[
+  {
+    "accession": "GSE63060",
+    "platform": "GPL6947",
+    "mapping": {
+      "n_probes_in_expression": 38323,
+      "n_probes_in_annotation": 29276,
+      "n_probes_intersecting": 25074,
+      "mapping_rate": 0.6543,
+      "n_unique_genes": 17651,
+      "n_ambiguous_symbols": 21
+    },
+    "n_probes_before_filter": 38323,
+    "n_probes_after_filter": 28742,
+    "n_genes": 15374,
+    "expression_summary_after_collapse": {
+      "min": 7.204488754272461,
+      "q25": 7.539836883544922,
+      "median": 7.776928424835205,
+      "q75": 8.623382568359375,
+      "max": 15.049789428710938,
+      "mean": 8.307215625764943,
+      "sd": 1.203690938479824
+    },
+    "sex_check": {
+      "n_concordant": 282,
+      "n_samples": 329,
+      "n_discordant": 47
+    },
+    "pca_variance_explained": [
+      0.2687802662543875,
+      0.12411098508664364,
+      0.09517999689380441,
+      0.08410892815391208,
+      0.0433429099772354
+    ],
+    "hemoglobin_genes": [
+      "HBB",
+      "HBA2",
+      "HBD",
+      "HBG1",
+      "HBG2",
+      "HBM",
+      "HBQ1",
+      "HBZ"
+    ],
+    "hemoglobin_mean": 12.638045310974121,
+    "housekeeping_present": {
+      "GAPDH": true,
+      "ACTB": true,
+      "B2M": true
+    }
+  },
+  {
+    "accession": "GSE63061",
+    "platform": "GPL10558",
+    "mapping": {
+      "n_probes_in_expression": 32049,
+      "n_probes_in_annotation": 31266,
+      "n_probes_intersecting": 22296,
+      "mapping_rate": 0.6957,
+      "n_unique_genes": 16030,
+      "n_ambiguous_symbols": 13
+    },
+    "n_probes_before_filter": 32049,
+    "n_probes_after_filter": 24037,
+    "n_genes": 13198,
+    "expression_summary_after_collapse": {
+      "min": 5.117186546325684,
+      "q25": 6.156373023986816,
+      "median": 6.518508672714233,
+      "q75": 7.3521997928619385,
+      "max": 14.778426170349121,
+      "mean": 6.973201257152634,
+      "sd": 1.1842306278282646
+    },
+    "sex_check": {
+      "n_concordant": 380,
+      "n_samples": 388,
+      "n_discordant": 8
+    },
+    "pca_variance_explained": [
+      0.31173199969840926,
+      0.11540238679926268,
+      0.07744904073364502,
+      0.036602279475178016,
+      0.02735762422668143
+    ],
+    "hemoglobin_genes": [
+      "HBB",
+      "HBA1",
+      "HBA2",
+      "HBD",
+      "HBG1",
+      "HBG2",
+      "HBM",
+      "HBQ1",
+      "HBZ"
+    ],
+    "hemoglobin_mean": 11.452526092529297,
+    "housekeeping_present": {
+      "GAPDH": true,
+      "ACTB": true,
+      "B2M": true
+    }
+  },
+  {
+    "accession": "GSE140829",
+    "platform": "GPL15988",
+    "mapping": {
+      "n_probes_in_expression": 47008,
+      "n_probes_in_annotation": 33135,
+      "n_probes_intersecting": 32980,
+      "mapping_rate": 0.7016,
+      "n_unique_genes": 22372,
+      "n_ambiguous_symbols": 0
+    },
+    "n_probes_before_filter": 47008,
+    "n_probes_after_filter": 35256,
+    "n_genes": 17875,
+    "expression_summary_after_collapse": {
+      "min": 6.840836048126221,
+      "q25": 7.336787223815918,
+      "median": 7.627782821655273,
+      "q75": 8.553295135498047,
+      "max": 15.242895126342773,
+      "mean": 8.191439384806921,
+      "sd": 1.2790067624965404
+    },
+    "sex_check": {
+      "n_concordant": 585,
+      "n_samples": 587,
+      "n_discordant": 2
+    },
+    "pca_variance_explained": [
+      0.26103089501398213,
+      0.11123723851542905,
+      0.08168637852162136,
+      0.06344257293233996,
+      0.04254314190732557
+    ],
+    "hemoglobin_genes": [
+      "HBB",
+      "HBA1",
+      "HBA2",
+      "HBD",
+      "HBG1",
+      "HBG2",
+      "HBM",
+      "HBQ1",
+      "HBZ"
+    ],
+    "hemoglobin_mean": 12.878663063049316,
+    "housekeeping_present": {
+      "GAPDH": true,
+      "ACTB": true,
+      "B2M": true
+    }
+  }
+]

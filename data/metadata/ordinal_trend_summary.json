@@ -1,0 +1,18 @@
+[
+  {
+    "accession": "GSE63060",
+    "n_genes": 15374,
+    "n_trend_fdr_0_05": 2717,
+    "n_samples": 329,
+    "top_genes": "MRPL51, NDUFA1, NDUFS5, RPL36AL, CETN2, SHFM1, RPS25, COX17, ATP5I, ING3",
+    "design_notes": []
+  },
+  {
+    "accession": "GSE63061",
+    "n_genes": 13198,
+    "n_trend_fdr_0_05": 2030,
+    "n_samples": 382,
+    "top_genes": "RPL36AL, NDUFA1, RPS25, NDUFS5, MRPL51, CETN2, UFC1, NDUFA2, COX17, UQCRH",
+    "design_notes": []
+  }
+]

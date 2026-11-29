@@ -1,0 +1,10 @@
+Neutrophils	Curated neutrophil markers (LM22/Bindea-style)	FCGR3B	CXCR2	S100A8	S100A9	CSF3R	FPR1	ALPL
+Monocytes	Curated monocyte markers (LM22/Bindea-style)	CD14	LYZ	FCGR1A	CSF1R	VCAN	FOS
+Macrophages_M2	Curated M2 macrophage markers (LM22/Bindea-style)	CD163	MSR1	MRC1	MAF	F13A1
+T_CD4	Curated CD4 T-cell markers (LM22/Bindea-style)	CD3D	CD3E	CD4	IL7R	CCR7	LTB
+T_CD8	Curated CD8 T-cell markers (LM22/Bindea-style)	CD8A	CD8B	CD3D	GZMK	GZMB	PRF1
+B_cells	Curated B-cell markers (LM22/Bindea-style)	CD19	MS4A1	CD79A	CD79B	BANK1
+NK_cells	Curated NK-cell markers (LM22/Bindea-style)	NKG7	GNLY	KLRD1	KLRF1	PRF1
+Dendritic_cells	Curated dendritic-cell markers (LM22/Bindea-style)	FCER1A	CD1C	CLEC10A	CD1E
+Platelets	Curated platelet markers (LM22/Bindea-style)	PPBP	PF4	ITGA2B	GP9	TREML1
+Erythrocytes	Curated erythrocyte markers (LM22/Bindea-style)	HBB	HBA1	HBA2	HBD	HBG1

@@ -1,0 +1,42 @@
+[
+  {
+    "accession": "GSE63060",
+    "n_samples": 329,
+    "n_cell_types": 10,
+    "AD_significant": [
+      "Dendritic_cells",
+      "Macrophages_M2"
+    ],
+    "MCI_significant": [
+      "Dendritic_cells",
+      "Macrophages_M2"
+    ]
+  },
+  {
+    "accession": "GSE63061",
+    "n_samples": 382,
+    "n_cell_types": 10,
+    "AD_significant": [
+      "B_cells",
+      "Dendritic_cells",
+      "Macrophages_M2"
+    ],
+    "MCI_significant": [
+      "Macrophages_M2"
+    ]
+  },
+  {
+    "accession": "GSE140829",
+    "n_samples": 587,
+    "n_cell_types": 10,
+    "AD_significant": [
+      "B_cells",
+      "Macrophages_M2",
+      "Monocytes"
+    ],
+    "MCI_significant": [
+      "Macrophages_M2",
+      "Platelets"
+    ]
+  }
+]

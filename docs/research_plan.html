@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hant" xml:lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AD Blood Biomarker Research Plan</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research_plan.css" />
+</head>
+<body>
+<h1
+id="阿茲海默症早期診斷血液生物標記-研究專案計畫">阿茲海默症早期診斷血液生物標記
+— 研究專案計畫</h1>
+<h2 id="context為什麼做要達成什麼">Context（為什麼做、要達成什麼）</h2>
+<ul>
+<li><strong>使用者</strong>：生物醫學系大三學生，需要用一個「可寫入
+CV、可向教授展示」的完整研究專案。</li>
+<li><strong>題目</strong>：Identifying Potential Biomarkers for Early
+Diagnosis of Alzheimer’s Disease.</li>
+<li><strong>已選定範圍</strong>：血液轉錄體、完整驗證設計、Python、2–3
+個月。</li>
+<li><strong>科學切入點</strong>：多數 GEO 重分析只做單一世代 AD vs
+對照的 DEG。本專案改為「<strong>發現 → 兩個獨立世代驗證 → MCI 早期訊號 →
+外部分類器驗證</strong>」，並處理血液檢體最容易出現的兩個混淆因素：<strong>白血球組成</strong>與
+<strong>APOE 基因型</strong>。</li>
+<li><strong>最終產出</strong>：英文研究論文、可重現的 GitHub 專案、CV
+研究經歷段落、教授一頁式摘要、10 頁短講 deck 與 3 分鐘口頭講稿。</li>
+<li><strong>重要限制（會寫進論文）</strong>：公開資料分析得到的候選
+biomarker
+<strong>不等於</strong>已驗證的臨床診斷工具；本專案不做事後檢體驗證，也不宣稱臨床效用。</li>
+</ul>
+<p><strong>對應原始需求的交付項目</strong></p>
+<table>
+<thead>
+<tr>
+<th>你的需求</th>
+<th>本計畫對應</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>從 NCBI GEO 下載公開資料</td>
+<td>階段 0（FTP 下載 + 平台註解）</td>
+</tr>
+<tr>
+<td>用 Python 分析組間差異</td>
+<td>階段 1–2（QC + limma）</td>
+</tr>
+<tr>
+<td>找出 DEG</td>
+<td>階段 2–3（發現 + 重複 + 統合）</td>
+</tr>
+<tr>
+<td>GO / Pathway enrichment</td>
+<td>階段 5</td>
+</tr>
+<tr>
+<td>圖表展示</td>
+<td>階段 8（6 主圖 + 4 補充圖）</td>
+</tr>
+<tr>
+<td>完整英文研究報告</td>
+<td>階段 9（IMRaD + 補充）</td>
+</tr>
+<tr>
+<td>GitHub 研究項目</td>
+<td>專案結構 + 可重現 pipeline</td>
+</tr>
+<tr>
+<td>CV 研究經歷</td>
+<td><code>docs/cv_bullet.md</code></td>
+</tr>
+<tr>
+<td>向教授展示</td>
+<td>一頁式摘要 + 10 頁 deck + 3 分鐘講稿</td>
+</tr>
+<tr>
+<td>投稿/會議評估</td>
+<td><code>docs/novelty_assessment.md</code>（誠實版）</td>
+</tr>
+<tr>
+<td>這份計畫的 PDF</td>
+<td>核准後第一步產出 <code>docs/research_plan.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="研究問題與假設">研究問題與假設</h2>
+<p><strong>主要問題</strong>：哪些血液轉錄本在 AD
+與認知正常對照之間有可重現的差異？</p>
+<p><strong>假設</strong></p>
+<ul>
+<li><strong>H1（主要）</strong>：AD vs
+對照的血液轉錄體簽名可在獨立世代中重現。</li>
+<li><strong>H2（早期診斷）</strong>：此簽名中有一部分基因在 MCI vs
+對照已出現同方向變化。</li>
+<li><strong>H3（混淆控制）</strong>：訊號不能完全由年齡、性別、APOE
+基因型或白血球組成解釋。</li>
+<li><strong>H4（探索性）</strong>：以發現世代訓練的多基因分類器，在獨立世代仍優於隨機（外部
+AUC &gt; 0.5，並報告信賴區間）。</li>
+</ul>
+<p><strong>預先指定的分析層級</strong>（避免 p-hacking）</p>
+<ul>
+<li>主要終點：AD vs CTL。</li>
+<li>次要終點：MCI vs CTL。</li>
+<li>探索性：分類器、細胞組成、APOE 分層、統合分析。</li>
+</ul>
+<hr />
+<h2 id="資料集已驗證">資料集（已驗證）</h2>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>角色</th>
+<th>資料集</th>
+<th>平台</th>
+<th>AD</th>
+<th>MCI</th>
+<th>CTL</th>
+<th>其他</th>
+<th>可用共變項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>發現世代</td>
+<td>GSE63060（AddNeuroMed batch 1）</td>
+<td>GPL6947 Illumina HT-12 v3</td>
+<td>145</td>
+<td>80</td>
+<td>104</td>
+<td>—</td>
+<td>年齡、性別、族裔</td>
+</tr>
+<tr>
+<td>重複世代</td>
+<td>GSE63061（AddNeuroMed batch 2）</td>
+<td>GPL10558 Illumina HT-12 v4</td>
+<td>139</td>
+<td>109</td>
+<td>134</td>
+<td>borderline MCI 3、OTHER 1、轉換 2</td>
+<td>年齡、性別、族裔</td>
+</tr>
+<tr>
+<td>獨立驗證</td>
+<td>GSE140829</td>
+<td>GPL15988 Illumina HT-12 v4（nuID）</td>
+<td>204</td>
+<td>134</td>
+<td>249</td>
+<td>—</td>
+<td>年齡、性別、<strong>APOE</strong>、批次、connectivity z-score</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>三個世代 <strong>GSM 樣本零重疊</strong>；但 GSE63060/61 同屬
+AddNeuroMed，仍可能有同一受試者跨批次，論文中列為限制，並以 GSE140829
+作為主要獨立驗證。</li>
+<li>GSE63060/61 已用 LUMI 套件標準化（log2 值約 5–15）；GSE140829 已用
+VST + robust spline normalization（值約
+7–10），<strong>不重新做全域標準化</strong>。</li>
+<li>GSE140829 的批次與診斷部分混淆（例如 batch 20：CTL 39 / MCI 6 / AD
+10；batch 39：CTL 52 / MCI 29 / AD 31），需以批次合併 +
+批次共變項/<code>remove_batch_effect</code> 處理，並做敏感性分析。</li>
+</ul>
+<hr />
+<h2 id="環境設定">環境設定</h2>
+<p>目前電腦只有 Python 3.9.1，沒有 R 與 Git；<code>pylimma</code> 需要
+Python ≥ 3.10，新版 scikit-learn、statsmodels、matplotlib 需要 Python ≥
+3.11。因此先安裝 Python 3.12 與 Git（winget 已可用）：</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>winget install <span class="op">--</span>id Python<span class="op">.</span><span class="fu">Python</span><span class="op">.</span><span class="dv">3.12</span> <span class="op">-</span>e <span class="op">--</span>accept-package-agreements <span class="op">--</span>accept-source-agreements</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>winget install <span class="op">--</span>id Git<span class="op">.</span><span class="fu">Git</span> <span class="op">-</span>e <span class="op">--</span>accept-package-agreements <span class="op">--</span>accept-source-agreements</span></code></pre></div>
+<p>專案位置：<code>C:\Users\ACER\projects\ad-blood-biomarkers</code></p>
+<blockquote>
+<p>若 <code>py -3.12</code> 在安裝後仍找不到，直接用
+<code>C:\Users\ACER\AppData\Local\Programs\Python\Python312\python.exe</code>；Git
+同理用 <code>C:\Program Files\Git\cmd\git.exe</code>。</p>
+</blockquote>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span><span class="dv">3.12</span> <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pip install <span class="op">--</span>upgrade pip</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\pip<span class="op">.</span><span class="fu">exe</span> install numpy pandas pyarrow scipy statsmodels scikit-learn matplotlib seaborn gseapy GEOparse pylimma adjustText upsetplot matplotlib-venn pyyaml python-docx python-pptx openpyxl requests pytest tqdm</span></code></pre></div>
+<p>報告輸出另用 Pandoc + Typst（可選但建議）：</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>winget install <span class="op">--</span>id JohnMacFarlane<span class="op">.</span><span class="fu">Pandoc</span> <span class="op">-</span>e <span class="op">--</span>accept-package-agreements <span class="op">--</span>accept-source-agreements</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>winget install <span class="op">--</span>id Typst<span class="op">.</span><span class="fu">Typst</span> <span class="op">-</span>e <span class="op">--</span>accept-package-agreements <span class="op">--</span>accept-source-agreements</span></code></pre></div>
+<ul>
+<li><p><code>pandoc manuscript/main.md -o manuscript/main.docx</code>
+產生 Word 版。</p></li>
+<li><p><code>pandoc manuscript/main.md -o manuscript/main.pdf --pdf-engine=typst</code>
+產生 PDF 版。</p></li>
+<li><p>若不想安裝 Pandoc/Typst，Markdown 原稿仍可直接閱讀，Word/PDF
+之後再補。</p></li>
+<li><p>用 <code>pip freeze &gt; requirements.txt</code>
+鎖定版本；所有隨機流程固定 <code>random_state=42</code>。</p></li>
+<li><p><strong>差異分析套件選擇（已驗證）</strong>：</p>
+<ul>
+<li><strong>主要：<code>pylimma</code> 0.3.0</strong>。純 Python
+wheel（<code>py3-none-any</code>），API 對應 R
+limma：<code>lm_fit</code> → <code>contrasts_fit</code> →
+<code>e_bayes</code> → <code>top_table</code>，輸出欄位
+<code>log_fc, ave_expr, t, p_value, adj_p_value, b</code>。套件宣稱與 R
+limma 3.66.0 高度一致（接近浮點精度），且含
+<code>test_r_parity.py</code> 等大量測試；仍以我們的模擬資料與
+statsmodels 交叉驗證。</li>
+<li><strong>不採用 InMoose 作為必要依賴</strong>：InMoose 0.9.1 只有
+sdist、含 Cython 擴充，Windows 需安裝 Visual Studio C++ Build Tools
+才能編譯；對本專案不划算。若日後想用，可再安裝。</li>
+<li><strong>後備：statsmodels OLS</strong>（每基因 ~ 診斷 + 年齡 + 性別
++ 批次）搭配 BH FDR。若 pylimma 在
+Windows/資料上出錯，立即切換，並在論文中註明方法差異。</li>
+</ul></li>
+<li><p><strong>授權</strong>：<code>pylimma</code> 為
+GPL-3.0，因此程式碼 repo 採用 <strong>GPL-3.0</strong>；論文/文件採
+CC-BY-4.0。不要用 MIT。</p></li>
+<li><p>安裝後先跑煙霧測試：以模擬資料執行
+<code>lm_fit</code>/<code>e_bayes</code>/<code>top_table</code>，確認係數與
+statsmodels OLS 一致（容差 1e-6）、輸出欄位正確。</p></li>
+</ul>
+<hr />
+<h2 id="專案結構">專案結構</h2>
+<pre><code>ad-blood-biomarkers/
+├─ README.md                     # 專案簡介、主要圖表、重現步驟
+├─ LICENSE                       # 程式 GPL-3.0（因 pylimma）
+├─ LICENSE-CC-BY                 # 論文/圖表 CC-BY-4.0
+├─ requirements.txt
+├─ .gitignore                    # 忽略 data/raw、data/processed 大型矩陣、.venv、logs
+├─ config/
+│  └─ analysis.yaml              # 門檻、路徑、模型參數
+├─ data/
+│  ├─ raw/                       # GEO 原始檔（不進 Git）
+│  ├─ processed/                 # 表達矩陣（大檔不進 Git）；sample sheet 可進 Git
+│  └─ metadata/                  # 下載清單、checksums、HGNC/細胞標記
+├─ src/
+│  ├─ adbm/                      # 可重用的分析套件
+│  │  ├─ config.py
+│  │  ├─ io.py                   # GEO 下載、series matrix / annot 解析
+│  │  ├─ preprocess.py           # QC、probe 過濾、probe→gene collapse
+│  │  ├─ dea.py                  # limma 包裝、contrast、敏感度分析
+│  │  ├─ meta.py                 # 效果量統合分析
+│  │  ├─ enrichment.py           # GO/KEGG/Reactome、GSEA
+│  │  ├─ cellcomp.py             # ssGSEA 細胞組成
+│  │  ├─ ml.py                   # nested CV、外部驗證、ROC/AUC
+│  │  └─ plots.py                # 所有圖表（統一風格）
+│  └─ scripts/
+│     ├─ 00_download.py
+│     ├─ 01_preprocess.py
+│     ├─ 02_dea.py
+│     ├─ 03_replicate_meta.py
+│     ├─ 04_enrichment.py
+│     ├─ 05_cell_composition.py
+│     ├─ 06_ml.py
+│     ├─ 07_figures.py
+│     └─ 08_build_report.py
+├─ results/
+│  ├─ tables/                    # CSV/TSV，論文數字唯一來源
+│  └─ figures/                   # PDF + PNG（300 dpi）
+├─ manuscript/
+│  ├─ main.md                    # 英文 IMRaD 論文
+│  ├─ supplementary.md
+│  └─ references.bib
+└─ docs/
+   ├─ analysis_decisions.md      # 預先指定的分析決策與偏離紀錄
+   ├─ reporting_checklists.md    # STROBE / TRIPOD 檢查表
+   ├─ cv_bullet.md               # 中英文 CV 段落
+   ├─ abstract_zh.md             # 中文摘要（給本地教授）
+   ├─ professor_one_pager.md     # 一頁式研究摘要
+   ├─ professor_slides.md        # 10 頁短講大綱
+   ├─ professor_slides.pptx      # 由 python-pptx 產生的可編輯簡報
+   ├─ pitch_script.md            # 3 分鐘口頭講稿（中/英）
+   └─ novelty_assessment.md      # 新穎性與投稿評估</code></pre>
+<hr />
+<h2 id="分析流程依序執行">分析流程（依序執行）</h2>
+<h3 id="下載與資料整理">0. 下載與資料整理</h3>
+<ul>
+<li><strong>一律用 NCBI FTP 下載</strong>；GEO 網頁版會觸發
+reCAPTCHA，不要依賴網頁爬取。</li>
+<li>實際路徑（已驗證可下載）：
+<ul>
+<li><code>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63060/matrix/GSE63060_series_matrix.txt.gz</code></li>
+<li><code>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63061/matrix/GSE63061_series_matrix.txt.gz</code></li>
+<li><code>https://ftp.ncbi.nlm.nih.gov/geo/series/GSE140nnn/GSE140829/matrix/GSE140829_series_matrix.txt.gz</code></li>
+<li><code>https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6947/annot/GPL6947.annot.gz</code></li>
+<li><code>https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL10nnn/GPL10558/annot/GPL10558.annot.gz</code></li>
+<li><code>https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL15nnn/GPL15988/soft/GPL15988_family.soft.gz</code></li>
+</ul></li>
+<li>從 NCBI FTP 下載三個 series matrix 與平台註解：
+<ul>
+<li>GPL6947 / GPL10558：<code>annot</code> 檔含
+<code>Gene symbol</code>、<code>Gene ID</code>。</li>
+<li>GPL15988：nuID 平台表含 <code>GENE SYMBOL</code>（已確認）；series
+matrix 的 <code>0.</code> 開頭 probe ID 可在平台表 ID
+欄對應（例：<code>0..gjSdbqnr.rUSTBI</code> → OCIAD2），映射可行。</li>
+</ul></li>
+<li>驗證檔案大小與 GSM 數（329 / 388 / 587），記錄 checksums。</li>
+<li>解析 <code>!Sample_characteristics</code> 成 sample sheet。
+<ul>
+<li>GSE63061 的 borderline
+MCI（3）、OTHER（1）、CTL→AD（1）、MCI→CTL（1）不納入主要分析，另做敏感度分析。</li>
+<li>GSE63060/61 另以 <code>included in case-control study = yes</code>
+的子集做敏感度分析（GSE63060：AD 49 / CTL 67 / MCI 39；GSE63061：AD 40 /
+CTL 72 / MCI 30），確認主要結果不是由研究納入旗標驅動。</li>
+<li>GSE140829 的 APOE 有 12 個缺失，僅在 APOE 相關分析中排除。</li>
+</ul></li>
+<li>輸出：<code>data/processed/{cohort}_expr.parquet</code>、<code>{cohort}_samples.csv</code>。</li>
+</ul>
+<h3 id="qc-與前處理">1. QC 與前處理</h3>
+<ul>
+<li>檢查值域、樣本分佈、陣列間相關性；確認已為 log2 尺度，不再取
+log。</li>
+<li>Probe 過濾（預先指定）：
+<ul>
+<li>GSE63060/61：保留平均 log2 表達 &gt; 5 且變異數 &gt; 0.1 的
+probe；去除無 gene symbol 的 probe。敏感度分析改用「變異數前
+50%」。</li>
+<li>GSE140829：平台已去除 detection p &gt; 0.01 <strong>或</strong>無
+gene symbol 的 probe，直接使用；另檢查是否還有低變異 probe。</li>
+</ul></li>
+<li>Probe → gene：同基因多 probe
+取<strong>平均表達最高</strong>者；敏感度分析改用「最大變異」probe。</li>
+<li>基因符號統一為現行 HGNC symbol：下載 HGNC complete set / alias
+對照表存到 <code>data/metadata/</code>，處理舊名與
+alias；無法對應或對應到多個基因的 probe 剔除並記錄。</li>
+<li>Illumina 註解若以 <code>///</code> 分隔多個
+symbol，取第一個並記錄；敏感度分析把這些 probe 全部剔除。</li>
+<li>血液檢體特有檢查：
+<ul>
+<li>檢查血紅素基因（HBB、HBA1、HBA2、HBD、HBG1、HBG2
+等）是否主導表現；若是，主分析排除這些基因，敏感度分析保留。</li>
+<li>以 XIST / RPS4Y1 驗證 sex 標籤，標記不一致樣本；主要分析依 metadata
+的 sex，敏感度分析排除不一致者。</li>
+</ul></li>
+<li>離群樣本：PCA + 陣列間相關性 +（GSE140829）connectivity z-score。
+<ul>
+<li>主要分析<strong>不單憑 connectivity z 排除</strong>；將 z &lt;
+−3（12 人）標記為 flag，做「排除 vs
+不排除」敏感度分析，避免與原研究已做的 QC 重複排除。</li>
+<li>只有 robust PCA（PC1/PC2 z &gt; 5）或陣列間相關性 &lt; 0.9
+的極端離群者才在主要分析排除；所有排除都記錄理由與樣本數流程圖。</li>
+</ul></li>
+<li>輸出：清理後表達矩陣、QC 圖、sample sheet（含納入/排除原因）。</li>
+</ul>
+<h3 id="差異表達分析limma">2. 差異表達分析（limma）</h3>
+<ul>
+<li>以 <code>pylimma</code> 的 <code>lm_fit</code> →
+<code>contrasts_fit</code> → <code>e_bayes</code> →
+<code>top_table</code> 實作，等同 R limma 的工作流程。</li>
+<li><code>top_table</code> 預設只回傳前 10 名，必須把
+<code>number</code>
+設為基因總數（或使用等價參數）才能拿到完整結果；<code>adjust_method</code>
+用 <code>"BH"</code>。</li>
+<li><code>e_bayes</code> 主要用 <code>trend=True</code>（microarray
+表達量與變異數的趨勢），<code>robust=True</code> 作為敏感度。</li>
+<li>安裝後先以模擬資料與 statsmodels OLS 對照係數；若 pylimma 出錯，改用
+statsmodels OLS + BH，並記錄在方法與限制。</li>
+<li>模型：
+<ul>
+<li>GSE63060/61：<code>~ diagnosis + age + sex</code></li>
+<li>GSE140829：<code>~ diagnosis + age + sex + batch_group</code>（將
+&lt;10 人的批次合併為 <code>other</code>；主要模型把批次當共變項，另以
+<code>remove_batch_effect</code> 校正後做敏感度分析）。</li>
+<li>批次敏感性：另做「排除 batch 20 與
+23（對照比例特別高）」以及「只保留 batch 32/34/36/37/39
+等大型批次」兩種分析，確認診斷效果不被批次驅動。</li>
+</ul></li>
+<li>Contrasts：<code>AD - CTL</code>、<code>MCI - CTL</code>。</li>
+<li>多重檢定：Benjamini–Hochberg FDR。</li>
+<li>敏感度分析：
+<ul>
+<li>不同 probe collapse 規則。</li>
+<li>排除離群樣本。</li>
+<li>GSE140829 加入 APOE（<code>E4 carrier</code> vs
+<code>non-carrier</code>）或僅分析非 E4 攜帶者。</li>
+<li>GSE63061 納入 borderline/轉換個案。</li>
+</ul></li>
+<li>輸出：每世代、每 contrast 的完整結果表（gene, log_fc, ave_expr, t,
+p_value, adj_p_value, b），並另存
+<code>se</code>、<code>df_residual</code> 供統合分析使用。</li>
+</ul>
+<h3 id="重複驗證與統合分析">3. 重複驗證與統合分析</h3>
+<ul>
+<li><strong>發現世代 DEG</strong>：GSE63060，FDR &lt; 0.05 且 |logFC| ≥
+0.5（約 1.4 倍）。</li>
+<li><strong>重複標準</strong>：GSE63061 與 GSE140829 皆為同方向、名目 p
+&lt; 0.05，且 |logFC| ≥
+0.2（避免統計顯著但生物學上可忽略的微小變化）。</li>
+<li><strong>統合分析</strong>：以各世代 limma 的 logFC
+與標準誤做固定效果 inverse-variance meta-analysis。
+<ul>
+<li>每基因：<code>beta_FE = Σ(w_k·beta_k)/Σw_k</code>，<code>w_k = 1/se_k²</code>，<code>se_FE = sqrt(1/Σw_k)</code>，<code>z = beta_FE/se_FE</code>，雙尾
+p，BH FDR。</li>
+<li><code>se_k</code> 由 <code>log_fc / t</code> 取得（t=0 時以 fit
+物件中的標準誤補值）。</li>
+<li>DerSimonian–Laird 隨機效果僅作敏感度（只有 3
+個世代，估計不穩定）。</li>
+<li>統合 FDR &lt; 0.05。</li>
+</ul></li>
+<li><strong>候選分層</strong>：
+<ul>
+<li>Tier 1 只考慮<strong>三個世代都有測到</strong>的基因（取交集，約
+1.5–2 萬個）；只在部分平台出現的基因另表列出，不列入 Tier 1。</li>
+<li><strong>Tier 1</strong>：通過上述重複 + 統合標準的 AD 標記。</li>
+<li><strong>Tier 2（早期）</strong>：Tier 1 中在 MCI vs CTL 同方向且 p
+&lt; 0.05（發現世代 + 至少一個驗證世代）。</li>
+<li><strong>Tier 3（分類器）</strong>：以 elastic net / stability
+selection 選出的 10–20 基因 panel（僅在訓練摺內選基因）。</li>
+</ul></li>
+<li><strong>若 Tier 1 少於 5
+個基因</strong>：不事後放寬主要門檻；如實報告，並另列一個明確標示為
+exploratory 的寬鬆層（發現 FDR &lt; 0.1、至少一個驗證 p &lt;
+0.05、另一個同方向、統合 p &lt; 0.05）。這個 contingency 必須寫進
+<code>analysis_decisions.md</code>。</li>
+<li>在結果表中標註已知 AD
+風險基因（APOE、CLU、BIN1、PICALM、TREM2、ABCA7、SORL1），方便
+Discussion 與文獻比較；不把它們當成預設一定會出現。</li>
+<li>輸出：<code>results/tables/tier1_candidates.csv</code>、<code>tier2_early_candidates.csv</code>、<code>meta_analysis.csv</code>、DEG
+重疊 Venn/UpSet 數據。</li>
+</ul>
+<h3 id="mci-早期訊號">4. MCI 早期訊號</h3>
+<ul>
+<li>三個世代各自做 MCI vs CTL（同樣共變項）。</li>
+<li>比較 AD signature 與 MCI signature 的重疊與效果量相關性（scatter +
+Spearman ρ）。</li>
+<li>明確區分「MCI 當下的變化」與「預測 MCI 轉
+AD」：本資料沒有轉換追蹤，論文只能寫 association，不能寫 prediction of
+conversion。</li>
+</ul>
+<h3 id="富集分析">5. 富集分析</h3>
+<ul>
+<li><strong>主要輸入</strong>：發現世代 AD vs CTL 與 MCI vs CTL 的
+DEG（FDR &lt; 0.05），上調與下調分開。</li>
+<li><strong>次要輸入</strong>：Tier 1/2 候選基因（若基因數 &lt;
+10，只做探索性描述，不做正式富集推論）。</li>
+<li>以 gseapy <code>enrichr</code> 分析 GO
+BP/CC/MF、KEGG、Reactome。</li>
+<li>以 limma t 統計量做 GSEA prerank（使用全部基因，不設 FDR
+門檻）。</li>
+<li>為避免 Enrichr API 變動，首次執行時下載 GMT
+並存檔/記錄版本；圖表只使用 FDR &lt; 0.05 的條目。</li>
+<li>生物學解讀聚焦：先天免疫/單核球嗜中性球、T
+細胞、粒線體、溶酶體、蛋白質折疊；避免過度推論。</li>
+</ul>
+<h3 id="白血球組成混淆控制">6. 白血球組成（混淆控制）</h3>
+<ul>
+<li>以 Bindea 2013 / LM22 風格的標記基因集計算 ssGSEA
+細胞分數（gseapy）；標記集存成
+<code>data/metadata/cell_markers.gmt</code> 並附原始文獻引用。</li>
+<li>只報告標記基因足夠且生物學上可解釋的細胞類型（如 CD8 T、CD4
+T、NK、B、單核球、嗜中性球、樹突細胞、血小板）。</li>
+<li>比較 AD/MCI/CTL 的細胞分數；與 Tier 1/2 基因表達做相關分析。</li>
+<li>敏感度分析：把細胞分數作為共變項加入
+limma，檢查候選基因訊號是否仍存在；明確標示這是「過度調整」風險下的敏感度分析，不是主要模型。</li>
+<li>不使用 CIBERSORTx（需註冊/授權），以 marker-based ssGSEA
+作為可重現替代。</li>
+</ul>
+<h3 id="機器學習分類器">7. 機器學習分類器</h3>
+<ul>
+<li>特徵：Tier 1/2
+基因或高變異基因；<strong>特徵選擇只在訓練摺內進行</strong>。</li>
+<li>若 Tier 1/2 少於 5 個基因：改用發現世代前 100 個 DEG（FDR
+排序）作為特徵池，並明確標記為 exploratory。</li>
+<li>模型：elastic-net logistic regression（主要）、linear SVM、random
+forest；比較後選定主要模型。</li>
+<li>發現世代：<strong>重複分層 5-fold nested
+CV（5×5）</strong>（外層評估、內層調參）。</li>
+<li>外部驗證：GSE63061、GSE140829；因平台不同，基因在<strong>各世代內</strong>做
+z-score。
+<ul>
+<li>訓練摺內：用該摺訓練樣本的 mean/SD 標準化。</li>
+<li>外部世代：優先用<strong>對照組</strong>的 mean/SD
+標準化（不使用病例分佈），另以全樣本 mean/SD 與 rank transform
+作敏感度。</li>
+</ul></li>
+<li>指標：ROC/AUC（bootstrap 2,000 次 95%
+CI）、敏感度、特異度、PPV/NPV（以世代實際盛行率與 10%
+盛行率各報一次）、calibration curve、Brier score。</li>
+<li>批次穩健性：GSE140829 另報告最大批次（batch 39）與排除 batch 20/23
+後的 AUC，確認分類器不是靠批次特徵。</li>
+<li>校準只在主要 logistic 模型報告；tree-based
+模型只用於區辨力比較。</li>
+<li>對照模型：GSE140829 內部的 APOE-only 模型；以及「基因 panel +
+APOE」模型，評估轉錄體是否在 APOE 之外提供資訊。</li>
+<li>探索性「早期」測試：把 AD vs CTL 訓練的分類器直接套用到 MCI vs
+CTL，報告 AUC；這只表示 MCI 的轉錄體「像 AD
+的程度」，<strong>不是</strong> MCI 轉 AD 的預測。</li>
+<li>置換檢定：標籤隨機打亂 1,000 次，確認外部 AUC 高於隨機分佈。</li>
+<li>類別不平衡：<code>class_weight='balanced'</code>；不以 accuracy
+當主要指標。</li>
+<li><strong>探索性 composite score</strong>：以 Tier 2 基因的 discovery
+logFC 為權重，計算每位受試者的 signature score；比較 AD/MCI/CTL，報告
+AUC、APOE 調整後的組間差異，以及 score 與細胞組成的相關性。這個分數比 20
+基因分類器更容易解釋，適合作為教授展示的主視覺。</li>
+</ul>
+<h3 id="圖表主圖-6-張-補充">8. 圖表（主圖 6 張 + 補充）</h3>
+<p><strong>主圖</strong></p>
+<ol type="1">
+<li>研究設計與樣本流程圖（三個世代、主要/次要分析、排除人數）。</li>
+<li>各世代 PCA（依診斷著色）與 QC 前後分佈。</li>
+<li>發現世代 volcano plot（AD vs CTL、MCI vs CTL）。</li>
+<li>三世代 DEG 重疊 UpSet/Venn + 效果量 concordance scatter。</li>
+<li>Tier 1/2 候選基因 heatmap（z-score）與 forest plot（三世代
+logFC）。</li>
+<li>外部驗證 ROC（AD 與 MCI）、calibration curve 與 signature score
+分組分佈。</li>
+</ol>
+<p><strong>補充圖</strong></p>
+<ul>
+<li>S1：GO/KEGG/Reactome 富集 dot plot。</li>
+<li>S2：前 6 個候選基因在三世代的分組 boxplot。</li>
+<li>S3：白血球 ssGSEA 組成圖。</li>
+<li>S4：敏感度分析（probe collapse、批次、APOE、離群排除）。</li>
+</ul>
+<p><strong>表格</strong></p>
+<ul>
+<li><p>Table 1：三個世代的臨床特徵與樣本數。</p></li>
+<li><p>Table 2：發現世代 DEG 數量與前 20 名基因。</p></li>
+<li><p>Table 3：Tier 1/2 候選基因（各世代
+logFC、p、FDR、統合效果量）。</p></li>
+<li><p>Table 4：顯著富集條目（GO/KEGG/Reactome）。</p></li>
+<li><p>Table 5：分類器內部與外部驗證表現（AUC、95%
+CI、敏感度、特異度）。</p></li>
+<li><p>Supplementary tables：完整 DEG、統合分析、敏感度分析、ML
+超參數、細胞分數。</p></li>
+<li><p>圖表統一色盲友善調色盤、字體與尺寸；同時輸出 PDF（投稿）與
+PNG（README）。</p></li>
+</ul>
+<h3 id="論文與文件">9. 論文與文件</h3>
+<ul>
+<li>英文 IMRaD 論文 3,000–4,000
+字：Abstract、Introduction、Methods、Results、Discussion、Limitations、Conclusion、References（Vancouver）。</li>
+<li>Limitations
+必寫：橫斷面設計、血液非腦組織、microarray、無藥物/共病資料、APOE
+僅部分世代、GSE63060/61 同聯盟、MCI 異質性且無轉換追蹤、候選 biomarker
+未經臨床驗證、跨平台效果量尺度（log2 vs
+VST）使統合分析只能視為近似。</li>
+<li>Supplementary：完整 DEG 表、統合分析、敏感度分析、ML
+超參數、細胞分數。</li>
+<li>依 STROBE（觀察性研究）與 TRIPOD（預測模型）檢查表逐項確認，存於
+<code>docs/reporting_checklists.md</code>。</li>
+<li>README：研究問題、資料來源、主要發現、重現指令、引用。</li>
+<li>GitHub repo 預設
+<strong>public</strong>（CV/教授展示用），只放程式、sample
+sheet、結果表、圖與論文原稿；<strong>不放
+raw/大型表達矩陣</strong>。若你偏好 private，之後再改成 public
+或給教授權限。</li>
+<li><code>docs/cv_bullet.md</code>：中英文各 2–3 條 CV
+描述（動詞開頭、含量化結果）。</li>
+<li><code>docs/abstract_zh.md</code>：一頁中文摘要，方便向本地教授口頭說明。</li>
+<li><code>docs/professor_one_pager.md</code>：1
+頁研究摘要（背景、問題、方法、主要發現、下一步、想請教授指導的部分）。</li>
+<li><code>docs/professor_slides.md</code> + <code>.pptx</code>：10
+頁短講，包含研究設計、主要圖表、限制與下一步；用 python-pptx
+產生可編輯簡報（不需 Node.js）。</li>
+<li><code>docs/pitch_script.md</code>：3
+分鐘口頭講稿（中文版給本地教授、英文版給國際教授），結尾明確提出想爭取的研究機會。</li>
+<li><code>docs/novelty_assessment.md</code>：與現有文獻比較、可投稿的學生期刊/會議、以及「不建議投
+top-tier」的誠實評估。</li>
+</ul>
+<hr />
+<h2 id="統計與判定標準預先寫死">統計與判定標準（預先寫死）</h2>
+<p>所有主要結果以<strong>效果量 + 95% 信賴區間</strong>呈現，p 值與 FDR
+為輔；不要只報 p 值。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>項目</th>
+<th>標準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>發現世代 DEG</td>
+<td>FDR &lt; 0.05 且 |logFC| ≥ 0.5</td>
+</tr>
+<tr>
+<td>重複驗證</td>
+<td>兩個驗證世代同方向、名目 p &lt; 0.05，且 |logFC| ≥ 0.2</td>
+</tr>
+<tr>
+<td>統合分析</td>
+<td>固定效果 FDR &lt; 0.05；隨機效果方向一致</td>
+</tr>
+<tr>
+<td>早期標記</td>
+<td>MCI vs CTL 同方向、p &lt; 0.05、|logFC| ≥ 0.2（發現 + ≥1 驗證）</td>
+</tr>
+<tr>
+<td>富集</td>
+<td>FDR &lt; 0.05</td>
+</tr>
+<tr>
+<td>細胞分數差異</td>
+<td>FDR &lt; 0.05</td>
+</tr>
+<tr>
+<td>分類器</td>
+<td>外部 AUC 報告 95% CI；不以單一門檻判定成功，AUC 0.65–0.75
+視為「中等」</td>
+</tr>
+<tr>
+<td>敏感度分析</td>
+<td>主要結論需在 ≥2 種前處理/共變項設定下方向一致</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="學習與協作方式">學習與協作方式</h2>
+<ul>
+<li>每個階段都按「<strong>概念 → 程式 → 執行 →
+解讀</strong>」進行：先解釋統計/生物學原理，再給可執行的
+Python，跑出結果後一起看圖與數字。</li>
+<li>每 1–2 週一次檢查點：我用 5–10
+分鐘摘要進度、限制與下一個決策；你可以隨時要求放慢或深入某個方法。</li>
+<li>論文 Discussion
+與生物學解讀由你主導：我提供初稿與文獻線索，但你要能用自己的話解釋每個主要結論，避免「寫得出但答不出」。</li>
+<li>所有分析決策記在
+<code>docs/analysis_decisions.md</code>；偏離預先計畫的地方要標記原因。</li>
+</ul>
+<p><strong>CV 段落範本（數字待結果填入）</strong></p>
+<blockquote>
+<p>Conducted a multi-cohort reanalysis of public blood transcriptomes
+(GSE63060, GSE63061, GSE140829; n ≈ 1,300) to identify candidate
+biomarkers for early Alzheimer’s disease. Performed limma-based
+differential expression with covariate adjustment, cross-cohort
+meta-analysis, GO/KEGG/Reactome enrichment, leukocyte composition
+analysis (ssGSEA), and nested cross-validated machine learning;
+validated the candidate panel in an independent cohort (AUC = <strong>).
+Built a fully reproducible Python pipeline and documented all analysis
+decisions (GitHub: </strong>).</p>
+</blockquote>
+<hr />
+<h2 id="時間表10-週">時間表（10 週）</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>週次</th>
+<th>工作</th>
+<th>檢查點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>安裝環境、下載資料、建立 sample sheet、QC；PubMed 文獻初掃（AD/MCI
+血液轉錄體、APOE、細胞組成）</td>
+<td>確認樣本數與分組正確；列出 20–30 篇核心文獻</td>
+</tr>
+<tr>
+<td>2</td>
+<td>發現世代 AD/MCI DEA、敏感度分析</td>
+<td>檢視 volcano/QC，確認 DEG 數量合理</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GSE63061 + GSE140829 重複驗證、統合分析</td>
+<td>Tier 1 名單</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MCI 早期訊號、Tier 2 名單</td>
+<td>早期簽名與 AD 簽名比較</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GO/KEGG/Reactome + GSEA</td>
+<td>富集圖與生物學解讀</td>
+</tr>
+<tr>
+<td>6</td>
+<td>白血球組成、共變項敏感度</td>
+<td>訊號是否受細胞組成影響</td>
+</tr>
+<tr>
+<td>7</td>
+<td>分類器 nested CV + 外部驗證 + calibration</td>
+<td>主要/對照模型比較</td>
+</tr>
+<tr>
+<td>8</td>
+<td>圖表定稿、補充表</td>
+<td>所有數字可追溯</td>
+</tr>
+<tr>
+<td>9</td>
+<td>論文初稿、README、CV/一頁式文件</td>
+<td>完整初稿</td>
+</tr>
+<tr>
+<td>10</td>
+<td>修訂、同儕/教授回饋、投稿評估</td>
+<td>最終版</td>
+</tr>
+</tbody>
+</table>
+<p>每個檢查點會給使用者一份簡短進度摘要與需要決策的地方。</p>
+<hr />
+<h2 id="風險與應對">風險與應對</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>風險</th>
+<th>影響</th>
+<th>應對</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSE63060/61 同世代、可能有受試者重疊</td>
+<td>重複驗證說服力下降</td>
+<td>以 GSE140829 為主要獨立驗證；檢查 GSM 重疊（已確認
+0）；論文列限制</td>
+</tr>
+<tr>
+<td>GSE140829 批次與診斷混淆</td>
+<td>假陽性/假陰性</td>
+<td>批次合併 + 批次共變項；<code>remove_batch_effect</code>
+敏感度；限制在大型批次分析；報告批次平衡表</td>
+</tr>
+<tr>
+<td>跨平台 ML 轉移差</td>
+<td>外部 AUC 偏低</td>
+<td>世代內 z-score/rank 轉換；同時報告效果量重現性，不把 ML
+當唯一證據</td>
+</tr>
+<tr>
+<td>APOE 只在驗證世代有</td>
+<td>無法在發現世代調整</td>
+<td>GSE140829 做 APOE 調整/分層；其餘世代列限制</td>
+</tr>
+<tr>
+<td>MCI 異質性、無轉換追蹤</td>
+<td>不能宣稱預測轉 AD</td>
+<td>只寫「MCI 當下已出現的變化」；避免 conversion 語言</td>
+</tr>
+<tr>
+<td>血液訊號反映白血球比例</td>
+<td>生物學解讀錯誤</td>
+<td>ssGSEA 細胞分數 + 敏感度分析；必要時把細胞分數當共變項</td>
+</tr>
+<tr>
+<td>Probe 對應與多 probe</td>
+<td>結果不穩定</td>
+<td>預先指定 collapse 規則；敏感度分析替代規則</td>
+</tr>
+<tr>
+<td>pylimma 套件太新/有 bug</td>
+<td>差異分析中斷或結果異常</td>
+<td>安裝後先跑模擬資料煙霧測試；以 statsmodels OLS 對照係數；必要時切換
+OLS + BH 並在論文註明</td>
+</tr>
+<tr>
+<td>InMoose 無法編譯（若日後想用）</td>
+<td>安裝失敗</td>
+<td>不列為必要依賴；pylimma 為主要方案，無需 C++ 編譯器</td>
+</tr>
+<tr>
+<td>Enrichr API 變動</td>
+<td>富集不可重現</td>
+<td>下載 GMT 存檔、記錄版本</td>
+</tr>
+<tr>
+<td>Python 3.9 套件不相容</td>
+<td>無法安裝</td>
+<td>安裝 Python 3.12 + venv（已規劃）</td>
+</tr>
+<tr>
+<td>過度解讀公開資料</td>
+<td>學術誠信風險</td>
+<td>論文與 CV 明確寫「候選、未經臨床驗證」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="驗證方式如何確認做對">驗證方式（如何確認做對）</h2>
+<ol type="1">
+<li><strong>單元測試</strong>（<code>pytest</code>）：
+<ul>
+<li>series matrix 解析後樣本數 = 329/388/587。</li>
+<li>probe→gene collapse 後無重複基因、無 NaN。</li>
+<li>以模擬資料比較 <code>pylimma.lm_fit</code> 係數與 statsmodels OLS
+係數（容差 1e-6）；若環境允許，再與 R limma 的 <code>lmFit</code>
+對照。</li>
+<li>ML pipeline 在打亂標籤後 AUC ≈ 0.5。</li>
+</ul></li>
+<li><strong>階段驗收</strong>：
+<ul>
+<li>下載檔大小與 checksum 正確。</li>
+<li>QC 排除樣本有書面理由，且不影響主要分組平衡。</li>
+<li>DEA 的 top genes 與原始文獻/GEO2R 結果方向大致一致（至少前 20
+名）。</li>
+<li>統合分析效果量與各世代 logFC 方向一致。</li>
+<li>外部 AUC 有 CI、有 permutation 對照。</li>
+<li>GSE140829 的 APOE 基因型與 APOE 表達方向符合生物學預期（作為資料品質
+sanity check）。</li>
+</ul></li>
+<li><strong>端到端重現</strong>：
+<ul>
+<li>從乾淨 clone 執行 <code>python src/scripts/00_download.py</code> 到
+<code>08_build_report.py</code>，能重建所有表格與圖。</li>
+<li><code>results/tables/</code>
+是論文所有數字的唯一來源；論文中每個數字可追溯到檔案與欄位。</li>
+</ul></li>
+<li><strong>最終檢查清單</strong>：
+<ul>
+<li>論文含 Limitations、資料可用性、程式可用性、利益衝突。</li>
+<li>README 含資料集連結、執行指令、主要結果圖。</li>
+<li>CV 段落與一頁式摘要的每個數字都與結果表一致。</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="新穎性與投稿評估誠實版">新穎性與投稿評估（誠實版）</h2>
+<ul>
+<li>公開 AD 血液轉錄體重分析文獻很多，<strong>單純 DEG + GO
+富集不具新穎性</strong>。</li>
+<li>本專案可主張的增量：
+<ol type="1">
+<li>以 <strong>MCI 早期訊號</strong>為核心，而非只做 AD vs 對照。</li>
+<li>三個世代（含獨立 GSE140829）的<strong>方向一致性 +
+統合分析</strong>。</li>
+<li><strong>白血球組成與 APOE</strong> 的敏感度分析，降低常見混淆。</li>
+<li>完整可重現的 open pipeline 與外部驗證分類器。</li>
+</ol></li>
+<li>現實評估：較適合<strong>學生研究期刊、校內/地區性研討會、海報</strong>；要投國際同儕審查期刊，通常還需要新方法、獨立臨床世代或實驗驗證。會在
+<code>novelty_assessment.md</code> 列出 3–5 個具體 venue
+與所需補強。</li>
+</ul>
+<hr />
+<h2 id="資料倫理">資料倫理</h2>
+<ul>
+<li>只使用 GEO 公開、去識別化的資料；不嘗試重新識別個別受試者。</li>
+<li>論文中引用原始 GEO accession 與原研究；遵循 GEO 使用條款。</li>
+<li>本分析不需 IRB，但會在研究倫理/資料可用性段落說明。</li>
+</ul>
+<hr />
+<h2 id="不在範圍內out-of-scope">不在範圍內（Out of scope）</h2>
+<ul>
+<li>濕實驗驗證（qPCR、ELISA、細胞實驗）。</li>
+<li>前瞻性臨床世代或 MCI 轉 AD 的追蹤分析。</li>
+<li>宣稱臨床診斷效用或取代現有 CSF/PET 生物標記。</li>
+<li>單細胞、甲基化、蛋白質體、代謝體整合（可列為未來工作）。</li>
+<li>額外獨立世代（如 GSE97760、ADNI
+blood）與死後腦組織跨組織驗證；若時間與資料申請允許，列為未來工作。</li>
+</ul>
+<hr />
+<h2 id="核准後立即執行">核准後立即執行</h2>
+<ol start="0" type="1">
+<li><strong>先把這份計畫轉成 PDF</strong>：安裝 Pandoc +
+Typst（或先用現有工具），輸出
+<code>docs/research_plan.pdf</code>，供你存檔、列印或傳給教授。</li>
+<li>安裝 Python 3.12 與 Git，建立 venv，安裝套件並驗證 pylimma
+API。</li>
+<li>建立專案資料夾與 Git repo，寫入
+<code>requirements.txt</code>、<code>.gitignore</code>、<code>config/analysis.yaml</code>、<code>docs/analysis_decisions.md</code>，做第一個
+commit。</li>
+<li>下載三個資料集與平台註解，解析 sample sheet，輸出第一份 cohort
+特徵表。</li>
+<li>執行 QC 與前處理，產生第一版 PCA/分佈圖，與使用者確認無誤後進入
+DEA。</li>
+<li>建立 GitHub repo（public）並 push；若使用 GitHub CLI，先
+<code>winget install --id GitHub.cli</code> 再
+<code>gh auth login</code>。</li>
+</ol>
+</body>
+</html>

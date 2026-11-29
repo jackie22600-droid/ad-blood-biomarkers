@@ -1,0 +1,274 @@
+[
+  {
+    "contrast": "AD",
+    "direction": "up",
+    "n_genes": 130,
+    "top_terms": [
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Tertiary Granule (GO:0070820)",
+        "Adjusted P-value": 8.426408663082975e-08,
+        "Overlap": "12/162"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Ficolin-1-Rich Granule (GO:0101002)",
+        "Adjusted P-value": 1.4657847561026136e-05,
+        "Overlap": "10/184"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Secretory Granule Membrane (GO:0030667)",
+        "Adjusted P-value": 1.4657847561026136e-05,
+        "Overlap": "12/279"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Neutrophil Degranulation R-HSA-6798695",
+        "Adjusted P-value": 0.0001346201780131138,
+        "Overlap": "15/468"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Cytoplasmic Vesicle Membrane (GO:0030659)",
+        "Adjusted P-value": 0.0010200029211339678,
+        "Overlap": "11/389"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Phagocytic Vesicle (GO:0045335)",
+        "Adjusted P-value": 0.0010200029211339678,
+        "Overlap": "6/100"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Ficolin-1-Rich Granule Membrane (GO:0101003)",
+        "Adjusted P-value": 0.0010200029211339678,
+        "Overlap": "5/60"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Specific Granule (GO:0042581)",
+        "Adjusted P-value": 0.0014752945362182634,
+        "Overlap": "7/159"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Tertiary Granule Membrane (GO:0070821)",
+        "Adjusted P-value": 0.001669879430060527,
+        "Overlap": "5/72"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Phagocytic Vesicle Membrane (GO:0030670)",
+        "Adjusted P-value": 0.0028917827006667333,
+        "Overlap": "4/45"
+      }
+    ],
+    "output": "C:\\Users\\ACER\\projects\\ad-blood-biomarkers\\results\\tables\\enrichment_AD_up.csv"
+  },
+  {
+    "contrast": "AD",
+    "direction": "down",
+    "n_genes": 352,
+    "top_terms": [
+      {
+        "Gene_set": "KEGG_2021_Human",
+        "Term": "Ribosome",
+        "Adjusted P-value": 2.1697089482357718e-35,
+        "Overlap": "42/158"
+      },
+      {
+        "Gene_set": "GO_Biological_Process_2023",
+        "Term": "Translation (GO:0006412)",
+        "Adjusted P-value": 2.6996921290509e-35,
+        "Overlap": "49/234"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Translation R-HSA-72766",
+        "Adjusted P-value": 5.480716342554159e-35,
+        "Overlap": "52/281"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Metabolism Of RNA R-HSA-8953854",
+        "Adjusted P-value": 1.1881520449499649e-33,
+        "Overlap": "72/666"
+      },
+      {
+        "Gene_set": "GO_Biological_Process_2023",
+        "Term": "Cytoplasmic Translation (GO:0002181)",
+        "Adjusted P-value": 1.2262416632251224e-31,
+        "Overlap": "33/93"
+      },
+      {
+        "Gene_set": "GO_Biological_Process_2023",
+        "Term": "Gene Expression (GO:0010467)",
+        "Adjusted P-value": 1.1797748673321235e-30,
+        "Overlap": "49/296"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Regulation Of Expression Of SLITs And ROBOs R-HSA-9010553",
+        "Adjusted P-value": 3.165748721510718e-30,
+        "Overlap": "39/167"
+      },
+      {
+        "Gene_set": "GO_Molecular_Function_2023",
+        "Term": "RNA Binding (GO:0003723)",
+        "Adjusted P-value": 3.40374881312529e-30,
+        "Overlap": "97/1411"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Viral mRNA Translation R-HSA-192823",
+        "Adjusted P-value": 7.540721126972407e-30,
+        "Overlap": "31/90"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Eukaryotic Translation Elongation R-HSA-156842",
+        "Adjusted P-value": 7.540721126972407e-30,
+        "Overlap": "31/90"
+      }
+    ],
+    "output": "C:\\Users\\ACER\\projects\\ad-blood-biomarkers\\results\\tables\\enrichment_AD_down.csv"
+  },
+  {
+    "contrast": "MCI",
+    "direction": "up",
+    "n_genes": 436,
+    "top_terms": [
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Ficolin-1-Rich Granule (GO:0101002)",
+        "Adjusted P-value": 3.5639901414368603e-09,
+        "Overlap": "23/184"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Neutrophil Degranulation R-HSA-6798695",
+        "Adjusted P-value": 1.402909995263256e-08,
+        "Overlap": "37/468"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Tertiary Granule (GO:0070820)",
+        "Adjusted P-value": 4.80527940249454e-08,
+        "Overlap": "20/162"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Cytoplasmic Vesicle Membrane (GO:0030659)",
+        "Adjusted P-value": 1.530294879632568e-07,
+        "Overlap": "30/389"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Secretory Granule Membrane (GO:0030667)",
+        "Adjusted P-value": 1.530294879632568e-07,
+        "Overlap": "25/279"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Bounding Membrane Of Organelle (GO:0098588)",
+        "Adjusted P-value": 2.078370674832354e-07,
+        "Overlap": "46/819"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Endosome Membrane (GO:0010008)",
+        "Adjusted P-value": 1.1364494503368106e-06,
+        "Overlap": "27/361"
+      },
+      {
+        "Gene_set": "GO_Cellular_Component_2023",
+        "Term": "Lysosome (GO:0005764)",
+        "Adjusted P-value": 2.3332428712107076e-06,
+        "Overlap": "32/503"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Immune System R-HSA-168256",
+        "Adjusted P-value": 8.019006685827202e-06,
+        "Overlap": "80/1943"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Extracellular Matrix Organization R-HSA-1474244",
+        "Adjusted P-value": 8.680948119049149e-06,
+        "Overlap": "24/291"
+      }
+    ],
+    "output": "C:\\Users\\ACER\\projects\\ad-blood-biomarkers\\results\\tables\\enrichment_MCI_up.csv"
+  },
+  {
+    "contrast": "MCI",
+    "direction": "down",
+    "n_genes": 692,
+    "top_terms": [
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Metabolism Of RNA R-HSA-8953854",
+        "Adjusted P-value": 6.271768191700955e-35,
+        "Overlap": "102/666"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Translation R-HSA-72766",
+        "Adjusted P-value": 2.0542587504589046e-34,
+        "Overlap": "67/281"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "SRP-dependent Cotranslational Protein Targeting To Membrane R-HSA-1799339",
+        "Adjusted P-value": 2.4381381565337617e-33,
+        "Overlap": "44/108"
+      },
+      {
+        "Gene_set": "KEGG_2021_Human",
+        "Term": "Ribosome",
+        "Adjusted P-value": 4.1508561215786196e-33,
+        "Overlap": "51/158"
+      },
+      {
+        "Gene_set": "GO_Molecular_Function_2023",
+        "Term": "RNA Binding (GO:0003723)",
+        "Adjusted P-value": 8.324461164659633e-33,
+        "Overlap": "148/1411"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Viral mRNA Translation R-HSA-192823",
+        "Adjusted P-value": 3.862011155158524e-32,
+        "Overlap": "40/90"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Eukaryotic Translation Elongation R-HSA-156842",
+        "Adjusted P-value": 5.9688216881121265e-31,
+        "Overlap": "39/90"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Eukaryotic Translation Termination R-HSA-72764",
+        "Adjusted P-value": 5.9688216881121265e-31,
+        "Overlap": "39/90"
+      },
+      {
+        "Gene_set": "Reactome_2022",
+        "Term": "Regulation Of Expression Of SLITs And ROBOs R-HSA-9010553",
+        "Adjusted P-value": 6.999451486228383e-31,
+        "Overlap": "50/167"
+      },
+      {
+        "Gene_set": "GO_Biological_Process_2023",
+        "Term": "Translation (GO:0006412)",
+        "Adjusted P-value": 7.251172579418558e-31,
+        "Overlap": "59/234"
+      }
+    ],
+    "output": "C:\\Users\\ACER\\projects\\ad-blood-biomarkers\\results\\tables\\enrichment_MCI_down.csv"
+  }
+]

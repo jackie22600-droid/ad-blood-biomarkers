@@ -1,0 +1,22 @@
+{
+  "accession": "GSE140829",
+  "n_samples_primary": 587,
+  "lambda_AD": 3.2199880299516535,
+  "lambda_MCI": 3.3214514223981495,
+  "n_frozen_candidates": 142,
+  "n_measured": 133,
+  "n_same_direction": 127,
+  "n_nominally_validated": 105,
+  "n_validated_with_effect": 14,
+  "n_early_candidates": 131,
+  "n_early_measured": 123,
+  "n_early_same_direction": 120,
+  "n_early_nominally_validated": 105,
+  "n_early_validated_with_effect": 34,
+  "n_measured_batch_adjusted": 133,
+  "n_validated_batch_adjusted": 85,
+  "batch_design_notes": [
+    "Batch column 'batch': 19 levels; 5 merged into 'other'"
+  ],
+  "validation_sha256_placeholder": null
+}

@@ -1,0 +1,139 @@
+@page {
+  size: A4;
+  margin: 17mm 15mm 18mm 15mm;
+}
+
+html {
+  font-size: 10.5pt;
+}
+
+body {
+  font-family: "Microsoft JhengHei", "Segoe UI", "Noto Sans CJK TC", sans-serif;
+  line-height: 1.55;
+  color: #1f2328;
+  margin: 0;
+}
+
+h1 {
+  font-size: 20pt;
+  line-height: 1.25;
+  margin: 0 0 6mm 0;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid #1f4e79;
+  color: #1f4e79;
+}
+
+h2 {
+  font-size: 13.5pt;
+  margin: 7mm 0 2.5mm 0;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.6pt solid #c9d3dd;
+  color: #1f4e79;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  margin: 5mm 0 2mm 0;
+  color: #2e5f8a;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 2.2mm 0;
+  text-align: left;
+}
+
+ul, ol {
+  margin: 0 0 2.5mm 0;
+  padding-left: 1.45em;
+}
+
+li {
+  margin-bottom: 0.9mm;
+}
+
+strong {
+  color: #111827;
+}
+
+a {
+  color: #0b57d0;
+  text-decoration: none;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+  font-size: 8.8pt;
+  background: #f1f3f5;
+  padding: 0 1.2px;
+  border-radius: 2px;
+}
+
+pre {
+  font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+  font-size: 8.4pt;
+  line-height: 1.35;
+  background: #f6f8fa;
+  border: 0.6pt solid #d0d7de;
+  border-radius: 3px;
+  padding: 2.5mm 3mm;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2mm 0 4mm 0;
+  font-size: 8.4pt;
+  line-height: 1.35;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 0.5pt solid #b9c2cc;
+  padding: 1.4mm 1.8mm;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  background: #e8eef4;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+blockquote {
+  margin: 2mm 0 3mm 0;
+  padding: 1.5mm 3mm;
+  border-left: 3px solid #8aa4bd;
+  background: #f7f9fb;
+  color: #333;
+}
+
+hr {
+  border: none;
+  border-top: 0.6pt solid #d0d7de;
+  margin: 5mm 0;
+}
+
+/* Avoid awkward breaks */
+h1, h2, h3 {
+  break-after: avoid;
+}
+
+table, pre, blockquote {
+  break-inside: avoid;
+}

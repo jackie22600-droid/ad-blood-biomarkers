@@ -1,0 +1,13 @@
+{
+  "accession": "GSE63061",
+  "design_columns": [
+    "Intercept",
+    "AD",
+    "MCI",
+    "age",
+    "sex_male"
+  ],
+  "n_samples_used": 382,
+  "dropped_samples": [],
+  "notes": []
+}

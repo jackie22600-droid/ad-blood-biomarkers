@@ -1,0 +1,71 @@
+project:
+  name: ad-blood-biomarkers
+  title: "Blood transcriptomic biomarkers for early Alzheimer's disease"
+  seed: 42
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  data_metadata: data/metadata
+  results_tables: results/tables
+  results_figures: results/figures
+  logs: logs
+
+cohorts:
+  discovery: GSE63060
+  replication: GSE63061
+  validation: GSE140829
+
+thresholds:
+  discovery_fdr: 0.05
+  discovery_abs_logfc: 0.2
+  discovery_abs_logfc_sensitivity: [0.1, 0.5]
+  replication_p_one_sided: 0.05
+  replication_abs_logfc: 0.2
+  meta_fdr: 0.05
+  validation_p_one_sided: 0.05
+  mci_p: 0.05
+  mci_abs_logfc: 0.2
+  ordinal_trend_p: 0.05
+  enrichment_fdr: 0.05
+  cell_score_fdr: 0.05
+
+candidate_freeze:
+  # Fill in after freezing candidates with GSE63060 + GSE63061 only.
+  commit: null
+  date: null
+  n_validated: null
+
+preprocessing:
+  min_mean_expr: 5.0
+  variance_keep_fraction: 0.75
+  variance_keep_fraction_sensitivity: [0.90, 0.50]
+  collapse: max_mean          # sensitivity: max_variance
+  connectivity_flag_threshold: -3.0
+  pca_robust_z_threshold: 5.0
+  min_array_correlation: 0.9
+
+dea:
+  covariates: [age, sex]
+  batch_covariate: batch_group
+  ebayes_trend: true
+  ebayes_robust_sensitivity: true
+
+meta:
+  method: fixed_effect_inverse_variance
+  sensitivity: der_simonian_laird
+
+ml:
+  outer_folds: 5
+  inner_folds: 5
+  repeats: 5
+  random_state: 42
+  primary_model: elastic_net_logistic
+  comparison_models: [linear_svm, random_forest]
+  bootstrap_ci: 2000
+  permutation_tests: 1000
+
+reporting:
+  effect_size_ci: true
+  strobE: true
+  tripod: true
