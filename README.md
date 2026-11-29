@@ -65,6 +65,7 @@ committed.
 - `docs/abstract_zh.md` — Chinese abstract
 - `docs/professor_one_pager.md` — one-page professor summary
 - `docs/professor_slides.pptx` / `.pdf` — 10-slide presentation
+- `docs/professor_meeting_request.md` / `.eml` — email draft + meeting agenda (attachments embedded)
 - `docs/pitch_script.md` — 3-minute oral script
 - `docs/novelty_assessment.md` — honest publication/novelty assessment
 - `docs/reporting_checklists.md` — STROBE/TRIPOD checklists
