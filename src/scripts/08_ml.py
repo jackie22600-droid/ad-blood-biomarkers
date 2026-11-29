@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import warnings
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -65,6 +66,11 @@ def _zscore_against_controls(
     frame = expression.loc[genes].T
     controls = frame.loc[control_mask]
     return ((frame - controls.mean()) / controls.std(ddof=1)).fillna(0)
+
+
+def _zscore_all(expression: pd.DataFrame, genes: list[str]) -> pd.DataFrame:
+    frame = expression.loc[genes].T
+    return ((frame - frame.mean()) / frame.std(ddof=1)).fillna(0)
 
 
 def _metrics(
@@ -155,6 +161,127 @@ def _nested_cv_auc(
     return float(roc_auc_score(y[mask], oof[mask])), oof
 
 
+def _nested_cv_with_selection(
+    expressions: dict[str, pd.DataFrame],
+    metadata_by_cohort: dict[str, pd.DataFrame],
+    *,
+    n_features: int = 20,
+    n_repeats: int = 5,
+    seed: int = 42,
+) -> tuple[float, float, list[float], dict[str, int], list[str]]:
+    """Honest repeated nested CV with feature selection inside outer folds.
+
+    For each outer training fold:
+      - z-score each cohort using training samples only;
+      - select the top ``n_features`` genes by Welch t-statistic on training samples;
+      - tune C by inner 5-fold CV and predict the held-out fold.
+    This avoids the feature-selection and standardization leakage of the
+    apparent fixed-panel CV.
+    """
+    common = expressions[TRAIN_COHORTS[0]].index
+    for accession in TRAIN_COHORTS[1:]:
+        common = common.intersection(expressions[accession].index)
+
+    frames = []
+    labels = []
+    cohort_labels = []
+    for accession in TRAIN_COHORTS:
+        frame = expressions[accession].loc[common].T
+        diagnosis = _diagnosis(metadata_by_cohort[accession], "status")
+        keep = diagnosis.isin(["AD", "CTL"])
+        frames.append(frame.loc[keep])
+        labels.append((diagnosis.loc[keep] == "AD").astype(int))
+        cohort_labels.append(pd.Series(accession, index=frame.loc[keep].index))
+    X = pd.concat(frames)
+    y = pd.concat(labels)
+    cohort = pd.concat(cohort_labels)
+    strata = cohort.astype(str) + "_" + y.astype(str)
+
+    outer = RepeatedStratifiedKFold(
+        n_splits=5, n_repeats=n_repeats, random_state=seed
+    )
+    per_repeat: dict[int, list[tuple[np.ndarray, np.ndarray]]] = {
+        repeat: [] for repeat in range(n_repeats)
+    }
+    selection_counts: Counter[str] = Counter()
+
+    for split_index, (train_index, test_index) in enumerate(outer.split(X, strata)):
+        train_X = X.iloc[train_index]
+        test_X = X.iloc[test_index]
+        train_y = y.iloc[train_index]
+        train_cohort = cohort.iloc[train_index]
+        test_cohort = cohort.iloc[test_index]
+
+        train_z = train_X.copy()
+        test_z = test_X.copy()
+        for accession in TRAIN_COHORTS:
+            train_mask = train_cohort == accession
+            if train_mask.sum() < 2:
+                continue
+            mean = train_X.loc[train_mask].mean()
+            std = train_X.loc[train_mask].std(ddof=1).replace(0, np.nan)
+            train_z.loc[train_mask] = (train_X.loc[train_mask] - mean) / std
+            test_mask = test_cohort == accession
+            if test_mask.sum() > 0:
+                test_z.loc[test_mask] = (test_X.loc[test_mask] - mean) / std
+        train_z = train_z.fillna(0)
+        test_z = test_z.fillna(0)
+
+        ad = train_y == 1
+        ctl = train_y == 0
+        mean_ad = train_z.loc[ad].mean()
+        mean_ctl = train_z.loc[ctl].mean()
+        var_ad = train_z.loc[ad].var(ddof=1)
+        var_ctl = train_z.loc[ctl].var(ddof=1)
+        standard_error = np.sqrt(
+            var_ad / max(int(ad.sum()), 1) + var_ctl / max(int(ctl.sum()), 1)
+        ).replace(0, np.nan)
+        t_statistic = (mean_ad - mean_ctl) / standard_error
+        selected = (
+            t_statistic.abs().sort_values(ascending=False).head(n_features).index.tolist()
+        )
+        for gene in selected:
+            selection_counts[gene] += 1
+
+        inner = StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)
+        pipeline = Pipeline(
+            [
+                ("scale", StandardScaler()),
+                (
+                    "model",
+                    LogisticRegression(
+                        class_weight="balanced",
+                        max_iter=5000,
+                        random_state=seed,
+                    ),
+                ),
+            ]
+        )
+        search = GridSearchCV(
+            pipeline, {"model__C": C_GRID}, scoring="roc_auc", cv=inner, n_jobs=1
+        )
+        search.fit(train_z[selected], train_y)
+        predictions = search.predict_proba(test_z[selected])[:, 1]
+        per_repeat[split_index // 5].append((test_index, predictions))
+
+    repeat_aucs = []
+    for repeat, items in per_repeat.items():
+        predictions = np.full(len(y), np.nan)
+        for test_index, values in items:
+            predictions[test_index] = values
+        mask = ~np.isnan(predictions)
+        repeat_aucs.append(float(roc_auc_score(y.iloc[mask], predictions[mask])))
+
+    most_common = [gene for gene, _ in selection_counts.most_common(30)]
+    return (
+        float(np.mean(repeat_aucs)),
+        float(np.std(repeat_aucs)),
+        repeat_aucs,
+        dict(selection_counts.most_common(50)),
+        most_common,
+    )
+
+
 def _fit_final(X: pd.DataFrame, y: pd.Series, *, seed: int = 42):
     inner = StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)
     pipeline = Pipeline(
@@ -221,19 +348,39 @@ def main() -> None:
     y_train = pd.concat(train_labels)
     print("Training:", X_train.shape, y_train.value_counts().to_dict())
 
-    internal_auc, oof = _nested_cv_auc(X_train, y_train)
+    apparent_auc, oof = _nested_cv_auc(X_train, y_train)
     model, best_params = _fit_final(X_train, y_train)
-    print("Internal nested CV AUC:", round(internal_auc, 3), "best params:", best_params)
+    honest_auc, honest_sd, honest_repeats, selection_counts, common_selected = (
+        _nested_cv_with_selection(
+            {accession: expressions[accession][0] for accession in TRAIN_COHORTS},
+            {accession: expressions[accession][1] for accession in TRAIN_COHORTS},
+            n_features=20,
+        )
+    )
+    internal_auc = honest_auc
+    print(
+        "Apparent fixed-panel CV AUC (optimistic; panel selected on all training data):",
+        round(apparent_auc, 3),
+    )
+    print(
+        "Honest nested selection CV AUC:",
+        round(honest_auc, 3),
+        "sd",
+        round(honest_sd, 3),
+    )
+    print("Most frequently selected genes:", ", ".join(common_selected[:10]))
 
     expression, metadata = expressions[VALIDATION]
     diagnosis = _diagnosis(metadata, "diagnosis")
     control_mask = diagnosis == "CTL"
     X_val = _zscore_against_controls(expression, top20, control_mask)
+    X_val_all = _zscore_all(expression, top20)
 
     performance_rows = []
     predictions = pd.DataFrame(index=metadata.index)
     predictions["diagnosis"] = diagnosis
     predictions["prob_panel"] = model.predict_proba(X_val)[:, 1]
+    predictions["prob_panel_allsample"] = model.predict_proba(X_val_all)[:, 1]
 
     for label, positive in [("AD", "AD"), ("MCI", "MCI")]:
         mask = diagnosis.isin([positive, "CTL"])
@@ -249,7 +396,10 @@ def main() -> None:
                 "auc_ci_low": low,
                 "auc_ci_high": high,
                 "permutation_p": _permutation_p(y, probabilities),
-                "internal_nested_cv_auc": internal_auc,
+                "internal_nested_cv_auc": honest_auc,
+                "apparent_fixed_panel_cv_auc": apparent_auc,
+                "honest_nested_selection_cv_auc": honest_auc,
+                "standardization": "control_mean_sd",
                 "best_C": best_params["model__C"],
             }
         )
@@ -258,13 +408,21 @@ def main() -> None:
 
     # Signature score (weights from frozen meta-analysis)
     score_weights = candidates.loc[top20, "meta_beta_fe"]
-    sig_model = None
     sig_scores = {}
     for accession in TRAIN_COHORTS + [VALIDATION]:
         expression, metadata = expressions[accession]
         genes = [gene for gene in top20 if gene in expression.index]
-        frame = _zscore_within_cohort(expression, genes)
-        sig_scores[accession] = (frame * score_weights.loc[genes]).sum(axis=1) / score_weights.loc[genes].abs().sum()
+        if accession == VALIDATION:
+            val_diagnosis = _diagnosis(metadata, "diagnosis")
+            frame = _zscore_against_controls(
+                expression, genes, val_diagnosis == "CTL"
+            )
+        else:
+            frame = _zscore_within_cohort(expression, genes)
+        sig_scores[accession] = (
+            (frame * score_weights.loc[genes]).sum(axis=1)
+            / score_weights.loc[genes].abs().sum()
+        )
     predictions["signature_score"] = sig_scores[VALIDATION].reindex(metadata.index)
     for label, positive in [("AD", "AD"), ("MCI", "MCI")]:
         mask = diagnosis.isin([positive, "CTL"])
@@ -340,6 +498,42 @@ def main() -> None:
             )
             benchmark_rows.append(metrics)
 
+    standardization_rows = []
+    for label, positive in [("AD", "AD"), ("MCI", "MCI")]:
+        mask = diagnosis.isin([positive, "CTL"])
+        y = (diagnosis.loc[mask] == positive).astype(int).to_numpy()
+        for method, column in [
+            ("control_mean_sd", "prob_panel"),
+            ("all_sample_mean_sd", "prob_panel_allsample"),
+        ]:
+            probabilities = predictions.loc[mask, column].to_numpy()
+            standardization_rows.append(
+                {
+                    "model": "top20_panel",
+                    "contrast": f"{positive}_vs_CTL",
+                    "standardization": method,
+                    "auc": roc_auc_score(y, probabilities),
+                    "n": int(len(y)),
+                }
+            )
+    pd.DataFrame(standardization_rows).to_csv(
+        tables_dir / "ml_standardization_sensitivity.csv", index=False
+    )
+
+    pd.DataFrame(
+        [
+            {
+                "method": "honest_nested_selection",
+                "auc_mean": honest_auc,
+                "auc_sd": honest_sd,
+                "repeat_aucs": json.dumps(honest_repeats),
+                "n_features": 20,
+                "apparent_fixed_panel_cv_auc": apparent_auc,
+                "selection_counts": json.dumps(selection_counts),
+            }
+        ]
+    ).to_csv(tables_dir / "ml_internal_cv.csv", index=False)
+
     performance = pd.DataFrame(performance_rows)
     performance.to_csv(tables_dir / "ml_performance.csv", index=False)
     benchmark = pd.DataFrame(benchmark_rows)
@@ -352,7 +546,12 @@ def main() -> None:
         "n_frozen_candidates": int(candidates.shape[0]),
         "n_available_all_cohorts": len(available),
         "panel_genes": top20,
-        "internal_nested_cv_auc": internal_auc,
+        "apparent_fixed_panel_cv_auc": apparent_auc,
+        "honest_nested_selection_cv_auc": honest_auc,
+        "honest_nested_selection_cv_sd": honest_sd,
+        "honest_repeat_aucs": honest_repeats,
+        "selection_counts": selection_counts,
+        "standardization_sensitivity": standardization_rows,
         "best_params": best_params,
         "performance": performance.to_dict(orient="records"),
         "benchmarks": benchmark.to_dict(orient="records"),

@@ -282,16 +282,32 @@ def figure4_concordance() -> None:
     ax1.set_axisbelow(True)
     ax1.legend(loc="upper left", handletextpad=0.2)
 
-    replication_pass = (
-        (replication.loc[common, "p_value"] / 2 < 0.05)
-        & (replication.loc[common, "log_fc"].abs() >= 0.2)
-        & ((replication.loc[common, "log_fc"] * discovery.loc[common, "log_fc"]) > 0)
-    )
     stages = [
-        ("Discovery DEG", int(((discovery["adj_p_value"] < 0.05) & (discovery["log_fc"].abs() >= 0.2)).sum()), PALETTE["blue"]),
-        ("Replication pass", int(replication_pass.sum()), PALETTE["orange"]),
-        ("Replicated", len(candidates), PALETTE["aqua"]),
-        ("Validated in GSE140829", validation_summary["n_nominally_validated"], PALETTE["violet"]),
+        (
+            "Discovery DEG",
+            int(((discovery["adj_p_value"] < 0.05) & (discovery["log_fc"].abs() >= 0.2)).sum()),
+            PALETTE["blue"],
+        ),
+        (
+            "Replicated (replication + meta)",
+            len(candidates),
+            PALETTE["orange"],
+        ),
+        (
+            "Measurable in GSE140829",
+            validation_summary["n_measured"],
+            PALETTE["aqua"],
+        ),
+        (
+            "Validated (one-sided p < 0.05)",
+            validation_summary["n_nominally_validated"],
+            PALETTE["violet"],
+        ),
+        (
+            "Validated after batch adjustment",
+            validation_summary["n_validated_batch_adjusted"],
+            PALETTE["red"],
+        ),
     ]
     labels = [item[0] for item in stages]
     values = [item[1] for item in stages]
@@ -302,7 +318,7 @@ def figure4_concordance() -> None:
     for index, value in enumerate(values):
         ax2.text(value + max(values) * 0.02, index, str(value), va="center", fontsize=8, color=PALETTE["ink"])
     ax2.set_xlabel("Number of genes")
-    ax2.set_title("Candidate attrition")
+    ax2.set_title("Candidate attrition from the 482 discovery DEGs")
     ax2.grid(True, axis="x", alpha=0.4, linewidth=0.5)
     ax2.set_axisbelow(True)
     fig.tight_layout()

@@ -95,7 +95,7 @@ def _footer(slide, number: int) -> None:
     frame = box.text_frame
     frame.clear()
     p = frame.paragraphs[0]
-    p.text = f"Blood transcriptomic biomarkers for early AD  |  {number}/10"
+    p.text = f"Blood transcriptomic signatures of AD and MCI  |  {number}/10"
     p.font.size = Pt(9)
     p.font.color.rgb = SECONDARY
     p.font.name = "Arial"
@@ -124,8 +124,8 @@ def main() -> None:
     frame = title.text_frame
     frame.clear()
     p = frame.paragraphs[0]
-    p.text = "Blood transcriptomic biomarkers\nfor early Alzheimer's disease"
-    p.font.size = Pt(40)
+    p.text = "Blood transcriptomic signatures of\nAlzheimer's disease and\nmild cognitive impairment"
+    p.font.size = Pt(38)
     p.font.bold = True
     p.font.color.rgb = BLUE
     p.font.name = "Arial"
@@ -225,7 +225,7 @@ def main() -> None:
         [
             ("133 of 142 candidates measured", "127 (95.5%) changed in the same direction."),
             ("105 (78.9%) validated", "one-sided p < 0.05; 85 after batch adjustment."),
-            ("131 early candidates", "141 of 142 AD candidates were also significant in MCI meta-analysis."),
+            ("131 early candidates", "123 measurable and 105 validated; 141 of 142 AD candidates were also significant in MCI meta-analysis."),
             ("Effect sizes were smaller", "VST-normalized validation: only 14 candidates with |log2FC| ≥ 0.2; direction was the robust signal."),
         ],
         top=1.7,
@@ -249,7 +249,7 @@ def main() -> None:
     _bullets(
         slide,
         [
-            ("Internal AUC 0.83", "nested 5×5 CV"),
+            ("Internal 0.83 ± 0.01", "honest nested selection; apparent 0.83"),
             ("External AUC 0.57 / 0.58", "AD / MCI"),
             ("APOE + age + sex 0.67", "AD; panel adds ~0"),
             ("MCI panel adds ~0.04", "0.563 → 0.602"),

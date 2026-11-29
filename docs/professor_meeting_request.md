@@ -9,7 +9,14 @@ study with an honest negative classifier result.
 1. `docs/professor_one_pager.pdf` — one-page summary (pre-read).
 2. `docs/professor_slides.pdf` — 10-slide deck (discussion).
 3. `manuscript/main.pdf` — full manuscript draft (optional; send only if the professor asks).
-4. GitHub repository link — add after the first push.
+4. GitHub repository: https://github.com/jackie22600-droid/ad-blood-biomarkers
+
+## Presentation focus
+
+Lead with the corrected **Figure 4** (482 → 142 → 133 → 105 → 85) and **Figure 6**
+(honest internal estimate, weak external AUC, APOE benchmark). The narrative is:
+the expression direction reproduces across cohorts, but the sample-level classifier does
+not transfer and does not beat APOE + age + sex.
 
 ## Email — English
 
@@ -27,7 +34,7 @@ candidate list, and then validated it once in GSE140829. The analysis identified
 replicated candidates; 105 of 133 measured candidates changed in the same direction with
 one-sided p < 0.05 in the independent cohort. The signal is dominated by ribosomal/
 translational and mitochondrial suppression, with innate immune activation. I also tested
-a transcript panel: internal nested-CV AUC was 0.83, but external AUC was only 0.57–0.58,
+a transcript panel: honest nested feature-selection CV AUC was 0.83 ± 0.01 (apparent fixed-panel 0.83), but external AUC was only 0.57–0.58,
 and APOE plus age and sex outperformed the panel for AD. I have reported this honestly
 rather than overclaiming a diagnostic biomarker.
 
@@ -56,7 +63,7 @@ https://github.com/jackie22600-droid/ad-blood-biomarkers
 
 我是生物醫學系大三學生，對阿茲海默症生物標記與可重現的生物資訊分析有興趣。我最近完成了一個獨立、預先指定分析計畫的研究：重新分析三個公開全血微陣列世代（GSE63060、GSE63061、GSE140829；n = 1,304），想請您指正。
 
-我用 GSE63060 與 GSE63061 做發現與重複，凍結候選名單後，才在 GSE140829 做一次獨立驗證。結果找到 142 個可重複候選；133 個可測基因中有 105 個在獨立世代同方向且 one-sided p < 0.05。訊號主要是核糖體/轉譯與粒線體下調，加上先天免疫活化。我也測試了 transcript panel：內部 nested CV AUC 0.83，但外部只有 0.57–0.58；APOE + 年齡 + 性別在 AD 的表現反而較好。我沒有把它包裝成臨床診斷工具，而是如實報告這個限制。
+我用 GSE63060 與 GSE63061 做發現與重複，凍結候選名單後，才在 GSE140829 做一次獨立驗證。結果找到 142 個可重複候選；133 個可測基因中有 105 個在獨立世代同方向且 one-sided p < 0.05。訊號主要是核糖體/轉譯與粒線體下調，加上先天免疫活化。我也測試了 transcript panel：honest nested feature-selection CV 的內部 AUC 是 0.83 ± 0.01（apparent fixed-panel 0.83），但外部只有 0.57–0.58；APOE + 年齡 + 性別在 AD 的表現反而較好。我沒有把它包裝成臨床診斷工具，而是如實報告這個限制。
 
 希望有 30 分鐘向您請教：(1) 這個候選簽名在生物學上是否合理；(2) 如何從中選出 16 個基因做 qPCR 獨立驗證；(3) 這份研究適合投學生期刊、研討會或 preprint 嗎？隨信附上一頁摘要與 10 頁簡報，完整論文可再提供。
 

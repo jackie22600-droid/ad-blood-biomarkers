@@ -14,7 +14,7 @@
 
 **生物學**：下調集中在核糖體、轉譯、RNA 代謝與粒線體 OXPHOS；上調集中在嗜中性球脫顆粒、先天免疫、TNF 與 IL-4/IL-13。M2 macrophage 分數在三個世代都較高。
 
-**誠實的結果**：機器學習內部 AUC 0.83，但外部只有 0.57（AD）與 0.58（MCI）。APOE + 年齡 + 性別在 AD 達到 0.67，transcript panel 幾乎沒有增量；MCI 約增加 0.04。這告訴我：候選基因有生物學訊號，但目前的 microarray panel 不是可用的臨床分類器。
+**誠實的結果**：honest nested feature-selection CV 的內部 AUC 是 0.83 ± 0.01（apparent fixed-panel 0.83），但外部只有 0.57（AD）與 0.58（MCI）。內部穩定是因為每次摺內都選到同一組基因，不是洩漏。APOE + 年齡 + 性別在 AD 達到 0.67，transcript panel 幾乎沒有增量；MCI 約增加 0.04。這告訴我：候選基因有生物學訊號，但目前的 microarray panel 不是可用的臨床分類器。
 
 **限制**：橫斷面、沒有 MCI 轉 AD 的追蹤、血液不是腦、λ 偏高、沒有藥物/共病/RNA 品質資料、沒有濕實驗驗證。
 
@@ -34,7 +34,7 @@ Professor, I would like to introduce a completed independent project on blood tr
 
 **Biology.** Down-regulated genes were dominated by ribosome, translation, RNA metabolism, and mitochondrial OXPHOS; up-regulated genes by neutrophil degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2 macrophage scores were higher in AD in all three cohorts.
 
-**The honest result.** Internal nested-CV AUC was 0.83, but external AUC was only 0.57 for AD and 0.58 for MCI. APOE plus age and sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, it added about 0.04. So the candidates carry biological signal, but the microarray panel is not a usable clinical classifier.
+**The honest result.** A fully nested feature-selection CV gave an internal AUC of 0.83 ± 0.01 (apparent fixed-panel 0.83); the stability came from selecting the same genes across folds, not leakage. External AUC was only 0.57 for AD and 0.58 for MCI. APOE plus age and sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, it added about 0.04. So the candidates carry biological signal, but the microarray panel is not a usable clinical classifier.
 
 **Limitations.** Cross-sectional design, no MCI conversion follow-up, blood rather than brain, high genomic inflation, no medication/comorbidity/RNA-quality data, and no wet-lab validation.
 

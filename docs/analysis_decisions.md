@@ -131,14 +131,19 @@ for selection.
 
 ## Machine learning
 
-- **Training set:** GSE63060 + GSE63061, harmonized by within-cohort gene-wise z-scoring.
-  GSE63061 is part of training/replication, not an independent external cohort.
+- **Training set:** GSE63060 + GSE63061. GSE63061 is part of training/replication, not an
+  independent external cohort.
 - **External validation:** GSE140829 only, opened once after the panel is frozen.
-- Feature selection only inside training folds; no use of validation labels.
-- Primary model: elastic-net logistic regression. Comparisons: linear SVM, random forest.
-- Discovery: repeated stratified 5-fold nested CV (5x5) within the training set.
-- External standardization: use control mean/SD from GSE140829; sensitivity: all-sample
-  standardization and rank transform.
+- **Feature selection:** for the honest internal estimate, re-selected inside every outer
+  training fold; no use of validation labels. The external model uses the frozen top-20
+  panel selected from GSE63060 + GSE63061 only.
+- **Primary model:** L2 logistic regression with a C grid. Elastic-net, linear SVM, and
+  random forest were planned comparisons but were not used in the final analysis.
+- **Internal estimate:** repeated stratified 5-fold CV (5 repeats) with feature selection
+  and cohort-specific standardization re-estimated inside each outer fold. An apparent
+  fixed-panel CV is reported only as an optimistic comparator.
+- **External standardization:** control mean/SD from GSE140829 as primary; all-sample
+  standardization as sensitivity. Rank transform was not run.
 - Metrics: AUC with bootstrap 95% CI (2,000 resamples), sensitivity, specificity,
   PPV/NPV at cohort prevalence and 20% prevalence, calibration, Brier score.
 - Permutation test: 1,000 label shuffles of the external cohort with fixed predictions.
@@ -175,3 +180,6 @@ for selection.
 | 2026-11-29 | Use GSE140829 in replication/meta for Tier 1 | Hold GSE140829 out; freeze candidates on GSE63060 + GSE63061 only; validate once in GSE140829 | Avoid circularity: using the validation cohort for selection would invalidate the independence claim |
 | 2026-11-29 | Discovery |logFC| >= 0.5 | Discovery |logFC| >= 0.2, with 0.1 and 0.5 sensitivity | Blood AD transcript effects are typically 1.1-1.3-fold; 0.5 would discard most plausible candidates |
 | 2026-11-29 | Probe variance > 0.1 | Keep top 75% of probes by variance | A 0.1 variance cutoff retained only 1,000-2,900 genes; top 75% retains ~13,000-18,000 genes and is data-adaptive |
+| 2026-11-30 | Internal nested CV with fixed panel (0.83) | Honest nested feature selection: 0.828 ± 0.006; apparent fixed-panel 0.830 retained as optimistic comparator | Feature selection and cohort standardization were previously done before splitting; the corrected pipeline re-estimates both inside each outer fold |
+| 2026-11-30 | Primary model elastic-net logistic regression | L2 logistic regression with C grid | Small fixed panel; L2 gives stable coefficients and the external comparison is the main endpoint |
+| 2026-11-30 | Fig. 4 "replication pass = 156" | Flow from 482 discovery DEGs → 142 replicated → 133 measurable → 105 validated → 85 batch-adjusted; 156 is the count among all 12,018 common genes | 156 was not the numerator from 482; the corrected flow matches the discovery-DEG denominator |

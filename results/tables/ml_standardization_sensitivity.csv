@@ -1,0 +1,5 @@
+model,contrast,standardization,auc,n
+top20_panel,AD_vs_CTL,control_mean_sd,0.5732144263327821,453
+top20_panel,AD_vs_CTL,all_sample_mean_sd,0.5786676116229624,453
+top20_panel,MCI_vs_CTL,control_mean_sd,0.5843373493975903,383
+top20_panel,MCI_vs_CTL,all_sample_mean_sd,0.5882035605106994,383

@@ -3,10 +3,10 @@
 ## What is genuinely incremental
 
 1. **Pre-specified discovery–replication–validation with a frozen candidate list.** GSE63060 + GSE63061 were used for selection; GSE140829 was held out until after the freeze. This avoids the circularity common in public-data reanalyses.
-2. **MCI-focused early signature plus an ordinal CTL→MCI→AD trend**, rather than only AD vs control.
+2. **A distinct question from Qian et al. (2022), who used the same three GEO cohorts to describe an MCI immune signature and validated it in GSE140829.** Our question is narrower: after freezing a candidate list in two AddNeuroMed batches, how much of the effect direction survives on a different platform, and how much does that reproducible signal contribute to sample-level classification? The first answer is positive; the second is negative.
 3. **APOE and leukocyte-composition sensitivity analyses**, including an APOE benchmark for the classifier.
 4. **A fully reproducible Python pipeline** using a pure-Python limma port, SHA256-frozen candidates, version-locked environment, and automated tables/figures.
-5. **An honest negative ML translation result**: internal AUC 0.83, external 0.57–0.58; APOE + age + sex outperforms the panel for AD.
+5. **An honest negative ML translation result**: honest nested feature-selection AUC 0.83 ± 0.01 (apparent fixed-panel 0.83), external 0.57–0.58; APOE + age + sex outperforms the panel for AD. The internal stability is reported with the leakage-controlled pipeline, not as a claim of clinical performance.
 
 ## What is not novel
 

@@ -10,9 +10,9 @@ date: "2026-11-29"
 
 **Methods.** We reanalyzed three public whole-blood microarray cohorts: GSE63060 (discovery; AD 145, MCI 80, controls 104), GSE63061 (same-consortium replication; AD 139, MCI 109, controls 134), and GSE140829 (independent validation; AD 204, MCI 134, controls 249). Differential expression was estimated with limma-style linear models adjusted for age and sex. Candidate genes were frozen using GSE63060 and GSE63061 only; GSE140829 was held out until after the freeze. We performed fixed-effect meta-analysis, ordinal trend testing across control-MCI-AD, GO/KEGG/Reactome enrichment, marker-based ssGSEA leukocyte composition analysis, and nested cross-validated machine learning.
 
-**Results.** In discovery, 482 genes passed FDR < 0.05 and |log2 fold change| >= 0.2. Of these, 142 replicated in GSE63061 under a pre-specified one-sided criterion and two-cohort meta-analysis. After freezing, 133 of the 142 candidates were measured in GSE140829; 127 (95.5%) changed in the same direction and 105 (78.9%) showed one-sided p < 0.05. The signal was dominated by down-regulation of ribosomal, translation, and mitochondrial genes and up-regulation of neutrophil degranulation and innate immune pathways. M2 macrophage ssGSEA scores were higher in AD across all three cohorts, while B-cell and dendritic-cell scores were lower in subsets. A top-20 transcript panel trained on GSE63060 and GSE63061 achieved an internal nested cross-validated AUC of 0.83 but external AUCs of only 0.57 for AD and 0.58 for MCI. In GSE140829, APOE plus age and sex reached an internal AUC of 0.67 for AD, and adding the transcript panel did not materially improve discrimination (0.67).
+**Results.** In discovery, 482 genes passed FDR < 0.05 and |log2 fold change| >= 0.2. Of these, 142 replicated in GSE63061 under a pre-specified one-sided criterion and two-cohort meta-analysis. After freezing, 133 of the 142 candidates were measured in GSE140829; 127 (95.5%) changed in the same direction and 105 (78.9%) showed one-sided p < 0.05. The signal was dominated by down-regulation of ribosomal, translation, and mitochondrial genes and up-regulation of neutrophil degranulation and innate immune pathways. M2 macrophage ssGSEA scores were higher in AD across all three cohorts, while B-cell and dendritic-cell scores were lower in subsets. A 20-gene transcript classifier trained on GSE63060 and GSE63061 achieved an honest nested cross-validated AUC of 0.83 ± 0.01 (apparent fixed-panel estimate 0.83; both are internal estimates, not clinical performance claims) but external AUCs of only 0.57 for AD and 0.58 for MCI. In GSE140829, APOE plus age and sex reached an internal AUC of 0.67 for AD, and adding the transcript panel did not materially improve discrimination (0.67).
 
-**Conclusions.** A reproducible blood transcriptomic signature, characterized by ribosomal/translational suppression and innate immune activation, is detectable in AD and largely already present in MCI. However, the candidate panel does not transfer well as a cross-platform classifier, and it does not outperform APOE plus age and sex for AD discrimination. These findings support the biology but argue against clinical use of the current panel without targeted assay development and prospective validation.
+**Conclusions.** In a pre-specified reproducibility analysis, a blood transcriptomic signature characterized by ribosomal/translational suppression and innate immune activation is detectable in AD and largely already present in MCI. These data support a cross-sectional MCI association, not prediction of progression. However, the candidate panel does not transfer well as a cross-platform classifier, and it does not outperform APOE plus age and sex for AD discrimination. These findings support the biology but argue against clinical use of the current panel without targeted assay development and prospective validation.
 
 **Keywords:** Alzheimer's disease; mild cognitive impairment; blood transcriptomics; biomarkers; reproducibility; machine learning; APOE
 
@@ -23,6 +23,8 @@ Alzheimer's disease is the most common cause of dementia and a growing public-he
 Two problems limit translation. First, blood transcriptomic effects are small and sensitive to age, sex, medication, RNA quality, and leukocyte composition. Second, candidate lists often fail to replicate across cohorts, platforms, and preprocessing choices. The AddNeuroMed consortium generated two widely used whole-blood microarray batches, GSE63060 and GSE63061 [5], and GSE140829 provides a larger, independent dementia cohort with APOE genotype, age, sex, and batch information [6]. These resources make a pre-specified discovery-replication-validation design feasible.
 
 MCI is the clinically important early stage [18]. Cross-sectional MCI-versus-control contrasts cannot establish conversion risk, but they can identify changes that are already present before dementia. We therefore treated AD versus control as the primary endpoint and MCI versus control as a secondary, early-stage analysis.
+
+A recent study used the same three GEO cohorts to describe an MCI immune signature that validated in GSE140829 [19]. Our question is deliberately narrower: once a candidate list is frozen after two AddNeuroMed batches, how much of the effect direction survives on a different platform, and how much does that reproducible signal contribute to sample-level classification? This separates reproducibility from classification performance, which is the main contribution of the present analysis.
 
 We asked three questions. First, which blood transcripts are reproducibly altered in AD across two AddNeuroMed batches? Second, which of these changes are already present in MCI, and do they show a monotonic control-MCI-AD trend? Third, does a frozen multi-gene panel discriminate AD or MCI in an independent cohort, and how does it compare with APOE and age/sex?
 
@@ -58,7 +60,7 @@ Over-representation analysis used Enrichr [12] with GO Biological Process, GO Ce
 
 ## Machine learning
 
-The primary classifier used the top 20 frozen candidates present in all cohorts. Features were z-scored within each cohort. Training used GSE63060 and GSE63061 AD and control samples only. Hyperparameters were tuned by repeated stratified five-fold nested cross-validation (5x5) with an inner five-fold grid over C. External validation used GSE140829, standardizing against control mean and standard deviation. We report AUC with 2,000-sample bootstrap 95% confidence intervals, sensitivity, specificity, PPV/NPV at observed and 20% prevalence, Brier score, and a 1,000-permutation label test. A weighted signature score was also evaluated. Inside GSE140829, we benchmarked age/sex, APOE4 carrier status, APOE plus age/sex, the panel, and panel plus APOE/age/sex using five-fold cross-validation.
+External validation used the top 20 frozen candidates present in all cohorts. Training used GSE63060 and GSE63061 AD and control samples only. For the internal performance estimate, we used a fully nested pipeline: within each outer training fold, cohort-specific mean/SD and the top 20 genes by Welch t-statistic were re-estimated from training samples only; C was tuned by inner five-fold cross-validation; and the held-out fold was predicted once. We report the mean AUC across five repeats. An apparent fixed-panel CV, in which the panel was fixed before splitting, is reported only as an optimistic comparator. This follows the selection-bias caution of Ambroise and McLachlan [20]. External features were standardized using GSE140829 control mean/SD; all-sample standardization was a sensitivity analysis. We report AUC with 2,000-sample bootstrap 95% confidence intervals, sensitivity, specificity, PPV/NPV at observed and 20% prevalence, Brier score, and a 1,000-permutation label test. A weighted signature score was also evaluated. Inside GSE140829, we benchmarked age/sex, APOE4 carrier status, APOE plus age/sex, the panel, and panel plus APOE/age/sex using five-fold cross-validation.
 
 ## Reproducibility
 
@@ -92,7 +94,7 @@ In GSE63060, 15,374 genes passed preprocessing. At FDR < 0.05, 3,081 genes diffe
 
 ## Replication and candidate freeze
 
-In GSE63061, 2,113 genes differed at FDR < 0.05 in AD versus controls, and 158 met the effect-size filter. Of the 482 discovery effect-filtered genes, 156 passed the replication criterion (same direction, one-sided p < 0.05, |log2 fold change| >= 0.2), and 142 also passed the two-cohort meta-analysis at FDR < 0.05. Direction concordance among discovery DEGs was 96.8%, and effect-size Spearman correlation was 0.94 among DEGs (0.75 across all genes) (Figure 4). The 142 replicated candidates were frozen; 131 met the early-candidate criteria. The candidate table SHA256 was recorded before GSE140829 was analyzed.
+In GSE63061, 2,113 genes differed at FDR < 0.05 in AD versus controls, and 158 met the effect-size filter. Across the 12,018 genes common to the two cohorts, 156 passed the replication criterion (same direction, one-sided p < 0.05, |log2 fold change| >= 0.2). Restricting to the 482 discovery effect-filtered genes, 142 passed replication and also passed the two-cohort meta-analysis at FDR < 0.05. Direction concordance among discovery DEGs was 96.8%, and effect-size Spearman correlation was 0.94 among DEGs (0.75 across all genes) (Figure 4). The 142 replicated candidates were frozen; 131 met the early-candidate criteria. The candidate table SHA256 was recorded before GSE140829 was analyzed.
 
 ![Figure 4. Effect-size concordance between discovery and replication, and candidate attrition.](../results/figures/fig4_concordance.png)
 
@@ -153,22 +155,24 @@ Marker-based ssGSEA showed modest but consistent differences. M2 macrophage scor
 
 ## Machine learning and APOE benchmark
 
-The top-20 panel achieved an internal nested cross-validated AUC of 0.83 in the training cohorts. External performance was much lower: AUC 0.573 (95% CI 0.520-0.625) for AD and 0.584 (0.521-0.644) for MCI. The weighted signature score performed similarly (AD 0.568; MCI 0.592). In GSE140829, APOE4 carrier status alone reached an internal AUC of 0.644 for AD; APOE plus age and sex reached 0.671. Adding the transcript panel did not improve AD discrimination (0.672). For MCI, APOE plus age and sex reached 0.563, and adding the panel increased AUC to 0.602. The large internal-to-external gap indicates platform/cohort overfitting and limited cross-platform transfer (Table 5; Figure 6).
+The frozen 20-gene panel had an apparent fixed-panel CV AUC of 0.830; a fully nested 20-gene feature-selection pipeline gave an honest internal AUC of 0.828 ± 0.006 (mean ± SD across five repeats). Both are internal estimates and not clinical performance claims. The honest estimate was almost identical because the selected gene set was highly stable across folds. External performance was much lower: AUC 0.573 (95% CI 0.520-0.625) for AD and 0.584 (0.521-0.644) for MCI. All-sample standardization gave similar external AUCs (0.579 for AD; 0.588 for MCI). The weighted signature score performed similarly (AD 0.569; MCI 0.594). In GSE140829, APOE4 carrier status alone reached an internal AUC of 0.644 for AD; APOE plus age and sex reached 0.671. Adding the transcript panel did not improve AD discrimination (0.672). For MCI, APOE plus age and sex reached 0.563, and adding the panel increased AUC to 0.602. The large internal-to-external gap indicates platform/cohort overfitting and limited cross-platform transfer, not simply feature-selection leakage (Table 5; Figure 6).
 
-| Model                              | Contrast   |   AUC | 95% CI      |   Sensitivity |   Specificity |   Brier |
-|:-----------------------------------|:-----------|------:|:------------|--------------:|--------------:|--------:|
-| top20_panel                        | AD_vs_CTL  | 0.573 | 0.520-0.625 |         0.363 |         0.795 |   0.281 |
-| top20_panel                        | MCI_vs_CTL | 0.584 | 0.521-0.644 |         0.366 |         0.799 |   0.286 |
-| signature_score                    | AD_vs_CTL  | 0.568 | 0.514-0.620 |         0.309 |         0.851 |         |
-| signature_score                    | MCI_vs_CTL | 0.592 | 0.534-0.649 |         0.448 |         0.731 |         |
-| age_sex (internal CV)              | AD_vs_CTL  | 0.534 |             |         0.211 |         0.863 |   0.249 |
-| age_sex (internal CV)              | MCI_vs_CTL | 0.526 |             |         0.545 |         0.538 |   0.249 |
-| APOE (internal CV)                 | AD_vs_CTL  | 0.644 |             |         0.561 |         0.76  |   0.223 |
-| APOE (internal CV)                 | MCI_vs_CTL | 0.538 |             |         0.344 |         0.76  |   0.247 |
-| APOE_age_sex (internal CV)         | AD_vs_CTL  | 0.671 |             |         0.596 |         0.752 |   0.224 |
-| APOE_age_sex (internal CV)         | MCI_vs_CTL | 0.563 |             |         0.733 |         0.423 |   0.247 |
-| panel20_APOE_age_sex (internal CV) | AD_vs_CTL  | 0.672 |             |         0.596 |         0.711 |   0.232 |
-| panel20_APOE_age_sex (internal CV) | MCI_vs_CTL | 0.602 |             |         0.435 |         0.74  |   0.252 |
+| Model                                                  | Contrast   | AUC           | 95% CI                |   Sensitivity |   Specificity |   Brier |
+|:-------------------------------------------------------|:-----------|:--------------|:----------------------|--------------:|--------------:|--------:|
+| 20-gene classifier (internal, honest nested selection) | AD_vs_CTL  | 0.828 ± 0.006 | 5 repeats             |               |               |         |
+| 20-gene classifier (internal, apparent fixed panel)    | AD_vs_CTL  | 0.830         | optimistic comparator |               |               |         |
+| frozen top-20 panel (external)                         | AD_vs_CTL  | 0.573         | 0.520-0.625           |         0.363 |         0.795 |   0.281 |
+| frozen top-20 panel (external)                         | MCI_vs_CTL | 0.584         | 0.521-0.644           |         0.366 |         0.799 |   0.286 |
+| signature score (external)                             | AD_vs_CTL  | 0.569         | 0.515-0.621           |         0.309 |         0.847 |         |
+| signature score (external)                             | MCI_vs_CTL | 0.594         | 0.535-0.650           |         0.463 |         0.727 |         |
+| age_sex (internal CV)                                  | AD_vs_CTL  | 0.534         |                       |         0.211 |         0.863 |   0.249 |
+| age_sex (internal CV)                                  | MCI_vs_CTL | 0.526         |                       |         0.545 |         0.538 |   0.249 |
+| APOE (internal CV)                                     | AD_vs_CTL  | 0.644         |                       |         0.561 |         0.76  |   0.223 |
+| APOE (internal CV)                                     | MCI_vs_CTL | 0.538         |                       |         0.344 |         0.76  |   0.247 |
+| APOE_age_sex (internal CV)                             | AD_vs_CTL  | 0.671         |                       |         0.596 |         0.752 |   0.224 |
+| APOE_age_sex (internal CV)                             | MCI_vs_CTL | 0.563         |                       |         0.733 |         0.423 |   0.247 |
+| panel20_APOE_age_sex (internal CV)                     | AD_vs_CTL  | 0.672         |                       |         0.596 |         0.711 |   0.232 |
+| panel20_APOE_age_sex (internal CV)                     | MCI_vs_CTL | 0.602         |                       |         0.435 |         0.74  |   0.252 |
 
 ![Figure 6. External validation of the transcriptomic classifier and signature score.](../results/figures/fig6_roc.png)
 
@@ -207,9 +211,11 @@ This multi-cohort reanalysis produced three main findings. First, a blood transc
 
 The down-regulated arm was dominated by ribosomal, translation, RNA-metabolism, and mitochondrial oxidative-phosphorylation genes. Reduced expression of mitochondrial and ribosomal genes in AD blood has been reported previously and may reflect systemic bioenergetic stress, altered leukocyte composition, or RNA-quality differences [4]. The up-regulated arm was enriched for neutrophil degranulation, innate immune signaling, and TNF/IL-4/IL-13 pathways, consistent with the innate immune response reported in GSE140829 [6] and with the broader neuroinflammation literature [17]. The coexistence of innate immune activation and translational suppression is biologically plausible, but the current data cannot distinguish causality, medication effects, or cell-composition effects.
 
+Qian et al. used the same three cohorts to describe an MCI immune signature [19]. Our results agree with an innate-immune component, but our framing separates two questions that are often conflated: whether the frozen direction survives across platforms, and whether the same signal supports sample-level classification. The first was reproducibly positive; the second was not.
+
 Leukocyte composition analysis provided a partial explanation. M2 macrophage scores were higher in AD in all three cohorts, and B-cell scores were lower in two cohorts. These shifts are consistent with monocyte/macrophage activation and lymphopenia, but their effect sizes were small. The candidate genes therefore capture more than a simple shift in bulk leukocyte proportions, although cell composition remains a confounder that targeted assays should measure directly.
 
-The machine-learning result is deliberately reported as a negative translation finding. Internal nested cross-validation reached 0.83, but external AUC fell to 0.57-0.58. This gap is typical when models are trained and tested on different array platforms, cohorts, and batch structures. APOE plus age and sex reached 0.67 for AD, and the panel added essentially nothing; for MCI, the panel added a modest 0.04 AUC. A clinically useful blood transcript panel would need a targeted, platform-stable assay, external calibration, and prospective testing, none of which is provided by a public microarray reanalysis.
+The machine-learning result is deliberately reported as a negative translation finding. A fully nested pipeline that repeated feature selection and standardization inside each outer fold reached 0.83 ± 0.01, almost identical to the apparent fixed-panel estimate; the selected gene set was highly stable across folds. The leakage that affects naive fixed-panel cross-validation therefore does not explain the high internal estimate. Nevertheless, external AUC fell to 0.57-0.58. This gap is typical when models are trained and tested on different array platforms, cohorts, and batch structures. APOE plus age and sex reached 0.67 for AD, and the panel added essentially nothing; for MCI, the panel added a modest 0.04 AUC. A clinically useful blood transcript panel would need a targeted, platform-stable assay, external calibration, and prospective testing, none of which is provided by a public microarray reanalysis.
 
 The high genomic inflation factors (lambda 3.0-5.6) are a limitation and a warning. They may reflect widespread polygenic signal, but they may also reflect unmeasured batch, center, medication, or RNA-quality effects. Surrogate-variable analysis attenuated but did not eliminate the signal, and the top genes persisted. We therefore emphasize the replicated direction and pathway pattern rather than individual p-values.
 
@@ -217,7 +223,7 @@ This study has several strengths. Candidate selection was frozen before the inde
 
 The limitations are equally important. The design is cross-sectional; MCI status is heterogeneous and conversion labels are not available, so the early signature cannot be interpreted as prediction of progression. Blood is not brain, and the candidates may reflect systemic rather than central disease processes. The AddNeuroMed cohorts share a consortium, and subject-level overlap cannot be excluded despite the absence of GSM overlap. APOE genotype was unavailable in discovery and replication, and APOE was not represented on the GPL6947 annotation. Medication, comorbidity, smoking, and RNA-quality metrics were unavailable. GSE140829 uses VST-normalized nuID data, so effect sizes are not directly comparable to log2 microarray effects. Finally, the classifier was weak externally, and no wet-lab validation was performed.
 
-In conclusion, this reanalysis identifies a reproducible blood signature characterized by ribosomal/translational and mitochondrial suppression with innate immune activation, already present in MCI, and validates its direction in an independent cohort. The candidate panel is not a validated diagnostic test and does not outperform APOE plus age and sex for AD discrimination. The most defensible next step is targeted measurement of a small candidate panel in prospectively collected, clinically annotated blood samples, with cell-composition and medication data, rather than further re-tuning of public microarray classifiers.
+In conclusion, this reproducibility-focused reanalysis identifies a blood signature characterized by ribosomal/translational and mitochondrial suppression with innate immune activation, already present in MCI, and validates its direction in an independent cohort. These data support a cross-sectional MCI association, not prediction of progression. The candidate panel is not a validated diagnostic test and does not outperform APOE plus age and sex for AD discrimination. The most defensible next step is targeted measurement of a small candidate panel in prospectively collected, clinically annotated blood samples, with cell-composition and medication data, rather than further re-tuning of public microarray classifiers.
 
 # Data and code availability
 
@@ -243,6 +249,8 @@ All data are public GEO accessions GSE63060, GSE63061, and GSE140829. Analysis c
 16. von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. Lancet. 2007;370(9596):1453-1457. doi:10.1016/S0140-6736(07)61602-X.
 17. Heneka MT, Carson MJ, El Khoury J, et al. Neuroinflammation in Alzheimer's disease. Lancet Neurol. 2015;14(4):388-405. doi:10.1016/S1474-4422(15)70016-5.
 18. Petersen RC, Smith GE, Waring SC, et al. Mild cognitive impairment: clinical characterization and outcome. Arch Neurol. 1999;56(3):303-308. doi:10.1001/archneur.56.3.303.
+19. Qian X, Liu X, Chen S, Tang H, et al. Integrating peripheral blood and brain transcriptomics to identify immunological features associated with Alzheimer's disease in mild cognitive impairment patients. Front Immunol. 2022;13:986346. doi:10.3389/fimmu.2022.986346.
+20. Ambroise C, McLachlan GJ. Selection bias in gene extraction on the basis of microarray gene-expression data. Proc Natl Acad Sci U S A. 2002;99(10):6562-6566. doi:10.1073/pnas.102102699.
 
 # Figure and table legends
 
@@ -254,7 +262,7 @@ All data are public GEO accessions GSE63060, GSE63061, and GSE140829. Analysis c
 
 **Table 4.** Top enriched terms in discovery AD DEGs.
 
-**Table 5.** Machine-learning performance and APOE benchmarks.
+**Table 5.** Machine-learning performance and APOE benchmarks. Internal rows use repeated nested CV; external rows use GSE140829. The apparent fixed-panel row is an optimistic comparator.
 
 **Figure 1.** Study design and analysis flow.
 
@@ -262,7 +270,7 @@ All data are public GEO accessions GSE63060, GSE63061, and GSE140829. Analysis c
 
 **Figure 3.** Volcano plots for AD and MCI versus controls in GSE63060.
 
-**Figure 4.** Effect-size concordance and candidate attrition.
+**Figure 4.** Effect-size concordance and candidate attrition from the 482 discovery DEGs. The 156 replication-passing genes across all 12,018 common genes are not the numerator of the 142 shown here.
 
 **Figure 5.** Heatmap and forest plot of top replicated candidates.
 

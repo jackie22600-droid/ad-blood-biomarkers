@@ -38,15 +38,15 @@
 | 5. Data sources | Done | GSE63060/61 training; GSE140829 validation |
 | 6. Participants | Done | AD/CTL for training; AD/MCI/CTL validation |
 | 7. Outcome | Done | Diagnosis |
-| 8. Predictors | Done | Top-20 frozen candidates |
+| 8. Predictors | Done | Top-20 frozen candidates for external validation; honest CV re-selects within outer folds |
 | 9. Sample size | Partly | All available; no formal power calculation |
 | 10. Missing data | Done | Complete-case; APOE missing 12 |
-| 11. Model development | Done | Nested CV; C grid |
+| 11. Model development | Done | Honest nested feature selection + C grid; apparent fixed-panel comparator |
 | 12. Model specification | Done | L2 logistic regression |
-| 13. Performance | Done | AUC, CI, sensitivity, specificity, Brier |
+| 13. Performance | Done | Internal honest AUC 0.828 ± 0.006; external AUC 0.573 (AD), 0.584 (MCI); CI, sensitivity, specificity, Brier |
 | 14. Calibration | Partly | Brier reported; calibration curve not in main figure |
 | 15. Model update | N/A | No updating |
-| 16. Validation | Done | Independent cohort |
+| 16. Validation | Done | Independent cohort; control standardization; all-sample sensitivity |
 | 17. Results | Done | Table 5; Figure 6 |
 | 18. Interpretation | Done | Weak external performance acknowledged |
 | 19. Limitations | Done | Cross-platform transfer, no clinical use |

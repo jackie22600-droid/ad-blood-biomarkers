@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Blood transcriptomic biomarkers for early Alzheimer's
-disease</title>
+  <title>Blood transcriptomic signatures of Alzheimer's disease and mild
+cognitive impairment</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -58,8 +58,9 @@ disease</title>
 </head>
 <body>
 <h1
-id="blood-transcriptomic-biomarkers-for-early-alzheimers-disease">Blood
-transcriptomic biomarkers for early Alzheimer’s disease</h1>
+id="blood-transcriptomic-signatures-of-alzheimers-disease-and-mild-cognitive-impairment">Blood
+transcriptomic signatures of Alzheimer’s disease and mild cognitive
+impairment</h1>
 <p><strong>A multi-cohort reanalysis with pre-specified independent
 validation</strong></p>
 <h2 id="the-question">The question</h2>
@@ -97,16 +98,20 @@ Spearman ρ = 0.94 among DEGs.</li>
 <li><strong>105 of 133 measured candidates validated</strong> in
 GSE140829 (same direction, one-sided p &lt; 0.05); 85 after batch
 adjustment.</li>
-<li><strong>131 early candidates</strong>; 141/142 AD candidates were
-also significant in MCI meta-analysis.</li>
+<li><strong>131 early candidates</strong>; 123 measurable in GSE140829
+and 105 nominally validated. 141/142 AD candidates were also significant
+in MCI meta-analysis. This is a cross-sectional MCI association, not
+prediction of progression.</li>
 <li><strong>Biology:</strong> down-regulated ribosome/translation/RNA
 metabolism and mitochondrial OXPHOS genes; up-regulated neutrophil
 degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2
 macrophage scores higher in AD in all three cohorts.</li>
-<li><strong>ML reality check:</strong> internal nested CV AUC 0.83, but
-external AUC only 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached
-0.67 for AD; the transcript panel added essentially nothing. For MCI,
-the panel added ~0.04 AUC.</li>
+<li><strong>ML reality check:</strong> honest nested feature-selection
+AUC 0.83 ± 0.01 (apparent fixed-panel 0.83), but external AUC only 0.57
+(AD) and 0.58 (MCI). The internal stability came from a stable selected
+gene set, not leakage. APOE + age + sex reached 0.67 for AD; the
+transcript panel added essentially nothing. For MCI, the panel added
+~0.04 AUC.</li>
 </ol>
 <h2 id="limitations">Limitations</h2>
 <p>Cross-sectional; no MCI conversion labels; blood not brain;

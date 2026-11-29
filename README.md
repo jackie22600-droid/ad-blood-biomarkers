@@ -1,4 +1,6 @@
-# Blood Transcriptomic Biomarkers for Early Alzheimer's Disease
+# Blood transcriptomic signatures of Alzheimer's disease and mild cognitive impairment
+
+**A multi-cohort reanalysis with pre-specified independent validation**
 
 **Status:** analysis complete, manuscript draft available.  
 **Repository:** https://github.com/jackie22600-droid/ad-blood-biomarkers
@@ -19,13 +21,14 @@ identify candidate biomarkers for Alzheimer's disease (AD) and mild cognitive im
   Spearman rho = 0.94 among discovery DEGs.
 - **Independent validation (GSE140829):** 133 of 142 candidates measured; 127 (95.5%)
   same direction; **105 (78.9%) one-sided p < 0.05**; 85 after batch adjustment.
-- **Early signature:** 131 early candidates; 141/142 AD candidates were also significant
-  in MCI meta-analysis.
+- **Early signature:** 131 early candidates; 123 measurable in GSE140829; 105 nominally
+  validated. This is a cross-sectional MCI association, not prediction of progression.
 - **Biology:** down-regulated ribosome/translation/RNA metabolism and mitochondrial
   OXPHOS genes; up-regulated neutrophil degranulation, innate immune, TNF, and
   IL-4/IL-13 pathways. M2 macrophage ssGSEA scores higher in AD in all three cohorts.
-- **ML reality check:** internal nested CV AUC 0.83; external AUC 0.57 (AD) and 0.58
-  (MCI). APOE + age + sex reached 0.67 for AD; the panel added essentially nothing.
+- **ML reality check:** honest nested feature-selection CV AUC 0.83 ± 0.01 (apparent
+  fixed-panel 0.83); external AUC 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached
+  0.67 for AD; the panel added essentially nothing.
 
 The candidate list was frozen with GSE63060 + GSE63061 only; GSE140829 was not analyzed
 for differential expression until after the freeze. The freeze manifest is
@@ -68,6 +71,7 @@ committed.
 - `docs/professor_meeting_request.md` / `.eml` / `_zh.eml` — email drafts (English/Chinese) + meeting agenda (attachments embedded)
 - `docs/pitch_script.md` — 3-minute oral script
 - `docs/novelty_assessment.md` — honest publication/novelty assessment
+- `docs/review_response.md` — point-by-point response to the first full review
 - `docs/reporting_checklists.md` — STROBE/TRIPOD checklists
 - `docs/qpcr_panel_recommendation.md` — 16-gene core qPCR panel, 8 backups, reference genes, and assay checklist
 - `results/tables/panel_recommendation.csv` — panel ranking with meta/validation/batch/MCI statistics

@@ -195,11 +195,35 @@ def table4() -> pd.DataFrame:
 def table5() -> pd.DataFrame:
     performance = pd.read_csv(TABLES / "ml_performance.csv")
     benchmarks = pd.read_csv(TABLES / "ml_benchmarks_GSE140829.csv")
-    rows = []
+    internal = pd.read_csv(TABLES / "ml_internal_cv.csv")
+    rows = [
+        {
+            "Model": "20-gene classifier (internal, honest nested selection)",
+            "Contrast": "AD_vs_CTL",
+            "AUC": f"{internal.loc[0, 'auc_mean']:.3f} ± {internal.loc[0, 'auc_sd']:.3f}",
+            "95% CI": "5 repeats",
+            "Sensitivity": "",
+            "Specificity": "",
+            "Brier": "",
+        },
+        {
+            "Model": "20-gene classifier (internal, apparent fixed panel)",
+            "Contrast": "AD_vs_CTL",
+            "AUC": f"{internal.loc[0, 'apparent_fixed_panel_cv_auc']:.3f}",
+            "95% CI": "optimistic comparator",
+            "Sensitivity": "",
+            "Specificity": "",
+            "Brier": "",
+        },
+    ]
+    model_labels = {
+        "top20_panel": "frozen top-20 panel (external)",
+        "signature_score": "signature score (external)",
+    }
     for _, row in performance.iterrows():
         rows.append(
             {
-                "Model": row["model"],
+                "Model": model_labels.get(row["model"], row["model"]),
                 "Contrast": row["contrast"],
                 "AUC": f"{row['auc']:.3f}",
                 "95% CI": f"{row['auc_ci_low']:.3f}-{row['auc_ci_high']:.3f}",
