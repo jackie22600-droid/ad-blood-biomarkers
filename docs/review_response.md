@@ -145,6 +145,22 @@ two-sided meta-analysis p-value was multiplied by 2.
 **Files updated:** `src/adbm/dea.py`, `src/adbm/meta.py`, `tests/test_meta.py`,
 `results/tables/*`, `manuscript/main.md`.
 
+## 6. Final submission wording (manuscript only)
+
+Two wording refinements were applied to the English manuscript; the professor one-pager,
+slides, and email drafts were intentionally left unchanged.
+
+- **ssGSEA:** the Results and Discussion now state that marker scores differ by diagnosis
+  and that the analysis does **not** test whether leukocyte composition explains the
+  candidate-gene signal. A gene-level model with measured cell composition is required for
+  that question.
+- **AUC:** the Results and Discussion now state that external performance was limited
+  (fixed-panel AUC 0.573 for AD; 0.584 for MCI) and that the design cannot separate the
+  contributions of platform, cohort, and model-development choices to the
+  internal-to-external gap.
+
+**Files updated:** `manuscript/main.md`, `manuscript/main.pdf`, `manuscript/main.docx`.
+
 ## Presentation focus
 
 Use the corrected **Figure 4** and **Figure 6** as the main visuals:
