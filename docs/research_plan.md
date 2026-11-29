@@ -5,9 +5,11 @@
 - **使用者**：生物醫學系大三學生，需要用一個「可寫入 CV、可向教授展示」的完整研究專案。
 - **題目**：Identifying Potential Biomarkers for Early Diagnosis of Alzheimer's Disease.
 - **已選定範圍**：血液轉錄體、完整驗證設計、Python、2–3 個月。
-- **科學切入點**：多數 GEO 重分析只做單一世代 AD vs 對照的 DEG。本專案改為「**發現 → 兩個獨立世代驗證 → MCI 早期訊號 → 外部分類器驗證**」，並處理血液檢體最容易出現的兩個混淆因素：**白血球組成**與 **APOE 基因型**。
+- **科學切入點**：多數 GEO 重分析只做單一世代 AD vs 對照的 DEG。本專案改為「**發現 → 同聯盟重複 → 獨立世代驗證 → MCI 早期訊號 → 外部分類器驗證**」，並處理血液檢體最容易出現的兩個混淆因素：**白血球組成**與 **APOE 基因型**。
 - **最終產出**：英文研究論文、可重現的 GitHub 專案、CV 研究經歷段落、教授一頁式摘要、10 頁短講 deck 與 3 分鐘口頭講稿。
 - **重要限制（會寫進論文）**：公開資料分析得到的候選 biomarker **不等於**已驗證的臨床診斷工具；本專案不做事後檢體驗證，也不宣稱臨床效用。
+
+> **2026-11-29 設計修正（尚未看任何 DEA 結果）**：GSE140829 完全保留為獨立驗證；候選基因與 ML panel 只用 GSE63060 + GSE63061 凍結。若先用 GSE140829 挑基因、再用它宣稱獨立驗證，會構成循環論證。權威版本見 `docs/analysis_decisions.md`。
 
 **對應原始需求的交付項目**
 
@@ -210,27 +212,31 @@ ad-blood-biomarkers/
   - GSE63061 納入 borderline/轉換個案。
 - 輸出：每世代、每 contrast 的完整結果表（gene, log_fc, ave_expr, t, p_value, adj_p_value, b），並另存 `se`、`df_residual` 供統合分析使用。
 
-### 3. 重複驗證與統合分析
-- **發現世代 DEG**：GSE63060，FDR < 0.05 且 |logFC| ≥ 0.5（約 1.4 倍）。
-- **重複標準**：GSE63061 與 GSE140829 皆為同方向、名目 p < 0.05，且 |logFC| ≥ 0.2（避免統計顯著但生物學上可忽略的微小變化）。
-- **統合分析**：以各世代 limma 的 logFC 與標準誤做固定效果 inverse-variance meta-analysis。
+### 3. 重複驗證、候選凍結與獨立驗證
+- **發現世代 DEG**：GSE63060，FDR < 0.05 且 |logFC| ≥ 0.2（約 1.15 倍）；敏感度以 0.1 與 0.5 重跑。血液 AD 效果通常只有 1.1–1.3 倍，0.5 會丟掉太多合理候選。
+- **重複標準（只用 GSE63061）**：同方向、**one-sided p < 0.05**，且 |logFC| ≥ 0.2；同時報告 two-sided p。
+- **統合分析（選拔用）**：只用 GSE63060 + GSE63061 的 logFC/SE 做固定效果 inverse-variance meta-analysis；GSE140829 不參與選拔。
   - 每基因：`beta_FE = Σ(w_k·beta_k)/Σw_k`，`w_k = 1/se_k²`，`se_FE = sqrt(1/Σw_k)`，`z = beta_FE/se_FE`，雙尾 p，BH FDR。
   - `se_k` 由 `log_fc / t` 取得（t=0 時以 fit 物件中的標準誤補值）。
-  - DerSimonian–Laird 隨機效果僅作敏感度（只有 3 個世代，估計不穩定）。
-  - 統合 FDR < 0.05。
-- **候選分層**：
-  - Tier 1 只考慮**三個世代都有測到**的基因（取交集，約 1.5–2 萬個）；只在部分平台出現的基因另表列出，不列入 Tier 1。
-  - **Tier 1**：通過上述重複 + 統合標準的 AD 標記。
-  - **Tier 2（早期）**：Tier 1 中在 MCI vs CTL 同方向且 p < 0.05（發現世代 + 至少一個驗證世代）。
+  - DerSimonian–Laird 隨機效果僅作敏感度（只有 2 個世代，估計不穩定）。
+  - 兩世代統合 FDR < 0.05。
+- **候選凍結**：完成 discovery + GSE63061 + 兩世代統合後，凍結候選名單並記錄 git commit hash；**之後才打開 GSE140829**。
+  - 候選只考慮 GSE63060 + GSE63061 都有測到的基因；GSE140829 驗證時再要求該基因有測到。
+  - **Replicated（Tier 1）**：通過上述 discovery + 重複 + 兩世代統合標準。
+  - **Independent validation**：凍結名單在 GSE140829 同方向、one-sided p < 0.05；報告效果量與 95% CI，**不重新排序或挑選**。
+  - **Final validated**：replicated 且通過 GSE140829 驗證的基因；所有候選都列出 pass/fail，不只報成功者。
+  - **Tier 2（早期）**：final validated 中，MCI vs CTL 同方向、p < 0.05、|logFC| ≥ 0.2，且 ordinal trend p < 0.05（CTL→MCI→AD）。
   - **Tier 3（分類器）**：以 elastic net / stability selection 選出的 10–20 基因 panel（僅在訓練摺內選基因）。
-- **若 Tier 1 少於 5 個基因**：不事後放寬主要門檻；如實報告，並另列一個明確標示為 exploratory 的寬鬆層（發現 FDR < 0.1、至少一個驗證 p < 0.05、另一個同方向、統合 p < 0.05）。這個 contingency 必須寫進 `analysis_decisions.md`。
+- **若 Tier 1 少於 5 個基因**：不事後放寬主要門檻；如實報告，並另列一個明確標示為 exploratory 的寬鬆層（發現 FDR < 0.1、GSE63061 one-sided p < 0.05、兩世代統合 p < 0.05）。這個 contingency 必須寫進 `analysis_decisions.md`。
+- **描述性三世代統合**：可另做 GSE140829 加入的 SMD meta-analysis，僅供描述，明確標示「未用於選拔」；不可用它改動候選名單。
 - 在結果表中標註已知 AD 風險基因（APOE、CLU、BIN1、PICALM、TREM2、ABCA7、SORL1），方便 Discussion 與文獻比較；不把它們當成預設一定會出現。
-- 輸出：`results/tables/tier1_candidates.csv`、`tier2_early_candidates.csv`、`meta_analysis.csv`、DEG 重疊 Venn/UpSet 數據。
+- 輸出：`results/tables/replicated_candidates.csv`、`validated_candidates.csv`、`tier2_early_candidates.csv`、`meta_selection.csv`、`meta_all3_descriptive.csv`、DEG 重疊 Venn/UpSet 數據。
 
 ### 4. MCI 早期訊號
-- 三個世代各自做 MCI vs CTL（同樣共變項）。
+- GSE63060 + GSE63061 各自做 MCI vs CTL（同樣共變項），並做兩世代 MCI 統合分析；GSE140829 的 MCI 分析在候選凍結後作描述性驗證。
+- **Ordinal trend test**：在 GSE63060 + GSE63061 以 CTL=0、MCI=1、AD=2 做線性趨勢檢定（調整 age/sex），找出單調變化的基因；GSE140829 僅作描述性方向檢查。
 - 比較 AD signature 與 MCI signature 的重疊與效果量相關性（scatter + Spearman ρ）。
-- 明確區分「MCI 當下的變化」與「預測 MCI 轉 AD」：本資料沒有轉換追蹤，論文只能寫 association，不能寫 prediction of conversion。
+- 明確區分「MCI 當下的變化」與「預測 MCI 轉 AD」：本資料沒有轉換追蹤，論文只能寫 association，不能寫 prediction of conversion。可花兩天檢查 GEO supplementary 是否有轉換標籤；若沒有，明確列為限制。
 
 ### 5. 富集分析
 - **主要輸入**：發現世代 AD vs CTL 與 MCI vs CTL 的 DEG（FDR < 0.05），上調與下調分開。
@@ -248,19 +254,20 @@ ad-blood-biomarkers/
 - 不使用 CIBERSORTx（需註冊/授權），以 marker-based ssGSEA 作為可重現替代。
 
 ### 7. 機器學習分類器
-- 特徵：Tier 1/2 基因或高變異基因；**特徵選擇只在訓練摺內進行**。
+- **訓練集：GSE63060 + GSE63061**（以 within-cohort gene-wise z-score 協調）。GSE63061 是訓練/重複的一部分，**不是**獨立外部驗證。
+- **外部驗證：只有 GSE140829**，在 panel 凍結後只打開一次。
+- 特徵：凍結的 Tier 1/2 基因或高變異基因；**特徵選擇只在訓練摺內進行**。
 - 若 Tier 1/2 少於 5 個基因：改用發現世代前 100 個 DEG（FDR 排序）作為特徵池，並明確標記為 exploratory。
 - 模型：elastic-net logistic regression（主要）、linear SVM、random forest；比較後選定主要模型。
-- 發現世代：**重複分層 5-fold nested CV（5×5）**（外層評估、內層調參）。
-- 外部驗證：GSE63061、GSE140829；因平台不同，基因在**各世代內**做 z-score。
+- 訓練集內部：**重複分層 5-fold nested CV（5×5）**（外層評估、內層調參）。
   - 訓練摺內：用該摺訓練樣本的 mean/SD 標準化。
-  - 外部世代：優先用**對照組**的 mean/SD 標準化（不使用病例分佈），另以全樣本 mean/SD 與 rank transform 作敏感度。
-- 指標：ROC/AUC（bootstrap 2,000 次 95% CI）、敏感度、特異度、PPV/NPV（以世代實際盛行率與 10% 盛行率各報一次）、calibration curve、Brier score。
+  - 外部世代：優先用 GSE140829 **對照組**的 mean/SD 標準化（不使用病例分佈），另以全樣本 mean/SD 與 rank transform 作敏感度。
+- 指標：ROC/AUC（bootstrap 2,000 次 95% CI）、敏感度、特異度、PPV/NPV（以世代實際盛行率與 20% 盛行率各報一次）、calibration curve、Brier score。
 - 批次穩健性：GSE140829 另報告最大批次（batch 39）與排除 batch 20/23 後的 AUC，確認分類器不是靠批次特徵。
 - 校準只在主要 logistic 模型報告；tree-based 模型只用於區辨力比較。
-- 對照模型：GSE140829 內部的 APOE-only 模型；以及「基因 panel + APOE」模型，評估轉錄體是否在 APOE 之外提供資訊。
+- 對照模型（GSE140829 內部）：age+sex only；APOE-only；APOE+age+sex；panel；panel+APOE；panel+APOE+age+sex。報告 paired AUC 差異，即使 APOE 模型勝出也如實報告。
 - 探索性「早期」測試：把 AD vs CTL 訓練的分類器直接套用到 MCI vs CTL，報告 AUC；這只表示 MCI 的轉錄體「像 AD 的程度」，**不是** MCI 轉 AD 的預測。
-- 置換檢定：標籤隨機打亂 1,000 次，確認外部 AUC 高於隨機分佈。
+- 置換檢定：固定預測、打亂 GSE140829 標籤 1,000 次，確認外部 AUC 高於隨機分佈。
 - 類別不平衡：`class_weight='balanced'`；不以 accuracy 當主要指標。
 - **探索性 composite score**：以 Tier 2 基因的 discovery logFC 為權重，計算每位受試者的 signature score；比較 AD/MCI/CTL，報告 AUC、APOE 調整後的組間差異，以及 score 與細胞組成的相關性。這個分數比 20 基因分類器更容易解釋，適合作為教授展示的主視覺。
 
@@ -311,10 +318,13 @@ ad-blood-biomarkers/
 
 | 項目 | 標準 |
 |---|---|
-| 發現世代 DEG | FDR < 0.05 且 \|logFC\| ≥ 0.5 |
-| 重複驗證 | 兩個驗證世代同方向、名目 p < 0.05，且 \|logFC\| ≥ 0.2 |
-| 統合分析 | 固定效果 FDR < 0.05；隨機效果方向一致 |
-| 早期標記 | MCI vs CTL 同方向、p < 0.05、\|logFC\| ≥ 0.2（發現 + ≥1 驗證） |
+| 發現世代 DEG | GSE63060：FDR < 0.05 且 \|logFC\| ≥ 0.2（敏感度 0.1 / 0.5） |
+| 重複（凍結前） | GSE63061 同方向、one-sided p < 0.05、\|logFC\| ≥ 0.2 |
+| 選拔統合 | GSE63060 + GSE63061 固定效果 FDR < 0.05 |
+| 候選凍結 | 完成上述後凍結名單、記錄 commit hash；之後才打開 GSE140829 |
+| 獨立驗證 | GSE140829 同方向、one-sided p < 0.05；只驗證，不重新排序 |
+| Final validated | replicated + GSE140829 驗證通過 |
+| 早期標記 | final validated 中 MCI 同方向、p < 0.05、\|logFC\| ≥ 0.2，且 ordinal trend p < 0.05 |
 | 富集 | FDR < 0.05 |
 | 細胞分數差異 | FDR < 0.05 |
 | 分類器 | 外部 AUC 報告 95% CI；不以單一門檻判定成功，AUC 0.65–0.75 視為「中等」 |
@@ -341,11 +351,11 @@ ad-blood-biomarkers/
 |---|---|---|
 | 1 | 安裝環境、下載資料、建立 sample sheet、QC；PubMed 文獻初掃（AD/MCI 血液轉錄體、APOE、細胞組成） | 確認樣本數與分組正確；列出 20–30 篇核心文獻 |
 | 2 | 發現世代 AD/MCI DEA、敏感度分析 | 檢視 volcano/QC，確認 DEG 數量合理 |
-| 3 | GSE63061 + GSE140829 重複驗證、統合分析 | Tier 1 名單 |
-| 4 | MCI 早期訊號、Tier 2 名單 | 早期簽名與 AD 簽名比較 |
+| 3 | GSE63061 重複驗證、兩世代統合、凍結候選 | 凍結名單 + commit hash（此時不看 GSE140829 DEA） |
+| 4 | 打開 GSE140829 做獨立驗證；MCI 早期訊號、ordinal trend、Tier 2 名單 | 驗證 pass/fail；早期簽名與 AD 簽名比較 |
 | 5 | GO/KEGG/Reactome + GSEA | 富集圖與生物學解讀 |
 | 6 | 白血球組成、共變項敏感度 | 訊號是否受細胞組成影響 |
-| 7 | 分類器 nested CV + 外部驗證 + calibration | 主要/對照模型比較 |
+| 7 | 分類器：GSE63060+61 訓練、nested CV、GSE140829 外部驗證 + calibration | 主要/對照模型比較（含 APOE benchmark） |
 | 8 | 圖表定稿、補充表 | 所有數字可追溯 |
 | 9 | 論文初稿、README、CV/一頁式文件 | 完整初稿 |
 | 10 | 修訂、同儕/教授回饋、投稿評估 | 最終版 |
@@ -387,6 +397,7 @@ ad-blood-biomarkers/
    - 統合分析效果量與各世代 logFC 方向一致。
    - 外部 AUC 有 CI、有 permutation 對照。
    - GSE140829 的 APOE 基因型與 APOE 表達方向符合生物學預期（作為資料品質 sanity check）。
+   - 候選凍結有 commit hash；GSE140829 的 DEA/validation 在凍結之後才執行，且未參與任何排序或特徵選擇。
 3. **端到端重現**：
    - 從乾淨 clone 執行 `python src/scripts/00_download.py` 到 `08_build_report.py`，能重建所有表格與圖。
    - `results/tables/` 是論文所有數字的唯一來源；論文中每個數字可追溯到檔案與欄位。
@@ -402,7 +413,7 @@ ad-blood-biomarkers/
 - 公開 AD 血液轉錄體重分析文獻很多，**單純 DEG + GO 富集不具新穎性**。
 - 本專案可主張的增量：
   1. 以 **MCI 早期訊號**為核心，而非只做 AD vs 對照。
-  2. 三個世代（含獨立 GSE140829）的**方向一致性 + 統合分析**。
+  2. **同聯盟重複 + 凍結候選 + 真正獨立 GSE140829 驗證**（不是用驗證世代挑基因）。
   3. **白血球組成與 APOE** 的敏感度分析，降低常見混淆。
   4. 完整可重現的 open pipeline 與外部驗證分類器。
 - 現實評估：較適合**學生研究期刊、校內/地區性研討會、海報**；要投國際同儕審查期刊，通常還需要新方法、獨立臨床世代或實驗驗證。會在 `novelty_assessment.md` 列出 3–5 個具體 venue 與所需補強。
