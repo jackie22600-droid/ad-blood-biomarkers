@@ -282,45 +282,86 @@ def figure4_concordance() -> None:
     ax1.set_axisbelow(True)
     ax1.legend(loc="upper left", handletextpad=0.2)
 
-    stages = [
-        (
-            "Discovery DEG",
-            int(((discovery["adj_p_value"] < 0.05) & (discovery["log_fc"].abs() >= 0.2)).sum()),
-            PALETTE["blue"],
-        ),
-        (
-            "Replicated (replication + meta)",
-            len(candidates),
-            PALETTE["orange"],
-        ),
-        (
-            "Measurable in GSE140829",
-            validation_summary["n_measured"],
-            PALETTE["aqua"],
-        ),
-        (
-            "Validated (one-sided p < 0.05)",
-            validation_summary["n_nominally_validated"],
-            PALETTE["violet"],
-        ),
-        (
-            "Validated after batch adjustment",
-            validation_summary["n_validated_batch_adjusted"],
-            PALETTE["red"],
-        ),
+    discovery_count = int(
+        ((discovery["adj_p_value"] < 0.05) & (discovery["log_fc"].abs() >= 0.2)).sum()
+    )
+    boxes = [
+        (0.2, 6.6, 2.4, 1.35, "Discovery DEG", discovery_count, PALETTE["blue"]),
+        (3.4, 6.6, 2.4, 1.35, "Replicated\n(replication + meta)", len(candidates), PALETTE["orange"]),
+        (6.5, 6.6, 2.5, 1.35, "Measurable in\nGSE140829", validation_summary["n_measured"], PALETTE["aqua"]),
+        (7.4, 4.35, 2.4, 1.35, "Nominal model", validation_summary["n_nominally_validated"], PALETTE["violet"]),
+        (7.4, 1.95, 2.4, 1.35, "Batch-adjusted\nmodel", validation_summary["n_validated_batch_adjusted"], PALETTE["red"]),
     ]
-    labels = [item[0] for item in stages]
-    values = [item[1] for item in stages]
-    colors = [item[2] for item in stages]
-    ax2.barh(range(len(stages)), values, color=colors, height=0.55)
-    ax2.set_yticks(range(len(stages)), labels)
-    ax2.invert_yaxis()
-    for index, value in enumerate(values):
-        ax2.text(value + max(values) * 0.02, index, str(value), va="center", fontsize=8, color=PALETTE["ink"])
-    ax2.set_xlabel("Number of genes")
-    ax2.set_title("Candidate attrition from the 482 discovery DEGs")
-    ax2.grid(True, axis="x", alpha=0.4, linewidth=0.5)
-    ax2.set_axisbelow(True)
+    ax2.set_xlim(0, 10)
+    ax2.set_ylim(0, 10)
+    ax2.axis("off")
+    for x, y, width, height, label, value, color in boxes:
+        ax2.add_patch(
+            FancyBboxPatch(
+                (x, y),
+                width,
+                height,
+                boxstyle="round,pad=0.05,rounding_size=0.08",
+                linewidth=1.2,
+                edgecolor=color,
+                facecolor=color,
+                alpha=0.18,
+            )
+        )
+        ax2.text(
+            x + width / 2,
+            y + height * 0.62,
+            f"{value}",
+            ha="center",
+            va="center",
+            fontsize=13,
+            fontweight="bold",
+            color=PALETTE["ink"],
+        )
+        ax2.text(
+            x + width / 2,
+            y + height * 0.23,
+            label,
+            ha="center",
+            va="center",
+            fontsize=7.6,
+            color=PALETTE["secondary"],
+            linespacing=1.1,
+        )
+    arrows = [
+        ((2.6, 7.27), (3.4, 7.27)),
+        ((5.8, 7.27), (6.5, 7.27)),
+        ((7.75, 6.6), (8.55, 5.7)),
+        ((7.75, 6.6), (8.55, 3.3)),
+    ]
+    for start, end in arrows:
+        ax2.add_patch(
+            FancyArrowPatch(
+                start,
+                end,
+                arrowstyle="-|>",
+                mutation_scale=10,
+                linewidth=0.9,
+                color=PALETTE["secondary"],
+            )
+        )
+    ax2.text(5.0, 9.25, "Candidate attrition from the 482 discovery DEGs", ha="center", fontsize=9)
+    ax2.text(
+        8.6,
+        3.8,
+        f"overlap = {validation_summary['n_overlap_nominal_batch']}",
+        ha="center",
+        fontsize=7.5,
+        color=PALETTE["secondary"],
+    )
+    ax2.text(
+        8.6,
+        1.2,
+        "alternative validation models",
+        ha="center",
+        fontsize=7.2,
+        color=PALETTE["secondary"],
+    )
     fig.tight_layout()
     save_figure(fig, FIGURES / "fig4_concordance")
 

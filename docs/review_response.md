@@ -24,16 +24,18 @@ selection and standardization.
 | Estimate | AUC |
 |---|---:|
 | Apparent fixed-panel CV (optimistic comparator) | 0.830 |
-| Honest nested feature-selection CV (5 repeats) | **0.828 ± 0.006** |
+| Internal sensitivity: nested feature-selection CV (5 repeats) | **0.828 ± 0.006** |
 | External AD (GSE140829, control mean/SD) | 0.573 (95% CI 0.520–0.625) |
 | External MCI (GSE140829, control mean/SD) | 0.584 (0.521–0.644) |
 | External AD, all-sample standardization | 0.579 |
 | External MCI, all-sample standardization | 0.588 |
 
-The honest estimate is almost identical because the same genes were selected in every
-fold: 15 genes were selected in all 25 outer folds. The high internal estimate is therefore
-not explained by the leakage that affects naive fixed-panel CV. It is still labelled as an
-internal estimate, not clinical performance.
+The estimate is almost identical because the same genes were selected in every fold: 15
+genes were selected in all 25 outer folds. We report 0.828 ± 0.006 as an **internal
+sensitivity analysis** of the nested pipeline, not as a leakage-corrected estimate of
+external performance: some probe preprocessing choices were fixed before splitting, and the
+external evaluation uses a different, frozen panel. The external AUC is the relevant
+translation test.
 
 **Files updated:** `src/scripts/08_ml.py`, `results/tables/ml_internal_cv.csv`,
 `results/tables/ml_standardization_sensitivity.csv`, `results/tables/ml_performance.csv`,
@@ -51,7 +53,8 @@ measurable step so the denominator of 105 is visible.
 
 - Figure 4B now shows the flow:
   **482 discovery DEGs → 142 replicated (replication + meta) → 133 measurable in
-  GSE140829 → 105 validated (one-sided p < 0.05) → 85 after batch adjustment.**
+  GSE140829 → two alternative validation models: 105 nominal and 85 batch-adjusted
+  (overlap 75).** The 85 is not a subset of the 105.
 - The Results text now states: "Across the 12,018 genes common to the two cohorts, 156
   passed the replication criterion. Restricting to the 482 discovery effect-filtered genes,
   142 passed replication and also passed the two-cohort meta-analysis."
@@ -112,12 +115,42 @@ specifically.
 
 **Files updated:** `manuscript/main.md`, `docs/novelty_assessment.md`.
 
+## 5. Meta-analysis correction (MCI standard errors and p-values)
+
+**Issue raised:** the MCI contrast inherited the AD contrast's standard errors, and the
+two-sided meta-analysis p-value was multiplied by 2.
+
+**What was changed:**
+
+- `run_limma` now computes `se_raw` from the matching `stdev_unscaled` column for each
+  contrast, instead of always using column 0 (the AD contrast).
+- `meta.py` now uses `chi2.sf(z^2, df=1)` directly; the extra factor of 2 was removed.
+- Regression tests were added in `tests/test_meta.py`: one checks the two-sided p-value,
+  one checks that AD and MCI use their own standard errors.
+- The affected stages were rerun: `03_dea.py`, `04_ordinal_trend.py`,
+  `05_freeze_candidates.py`, and `06_validate_candidates.py`.
+
+**Impact after correction:**
+
+- The 142 replicated candidates are unchanged.
+- The 131 early candidates are unchanged.
+- 141 of 142 AD candidates remain significant in MCI meta-analysis.
+- The number of MCI meta-analysis genes at FDR < 0.05 changed from 5,734 to **5,693**.
+- Validation remains 105 nominal, 85 batch-adjusted, with **75 overlap**.
+- The candidate-table SHA256 changed to
+  `9fe95a77cd68bf2dfeb492d86c2312210b42f1be8be8f5866bccde30ad152ec0`.
+- MCI-related FDR values in Table 3, the qPCR panel document, and the manuscript were
+  regenerated.
+
+**Files updated:** `src/adbm/dea.py`, `src/adbm/meta.py`, `tests/test_meta.py`,
+`results/tables/*`, `manuscript/main.md`.
+
 ## Presentation focus
 
 Use the corrected **Figure 4** and **Figure 6** as the main visuals:
 
 1. Figure 4 shows that the frozen direction survives from discovery to an independent
-   cohort (482 → 142 → 133 → 105 → 85).
+   cohort (482 → 142 → 133 → 105 nominal / 85 batch-adjusted; overlap 75).
 2. Figure 6 shows the honest internal estimate and the weak external classifier, with the
    APOE + age + sex benchmark.
 

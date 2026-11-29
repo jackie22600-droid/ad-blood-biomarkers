@@ -54,7 +54,8 @@ def fixed_effect_meta(
     beta_fe = (weights * effects).sum(axis=1, min_count=1) / weight_sum
     se_fe = np.sqrt(1.0 / weight_sum)
     z_fe = beta_fe / se_fe
-    p_fe = np.clip(2.0 * chi2.sf(z_fe.abs() ** 2, df=1), 0.0, 1.0)
+    # chi2.sf(z^2, df=1) is already the two-sided normal p-value.
+    p_fe = np.clip(chi2.sf(z_fe.abs() ** 2, df=1), 0.0, 1.0)
 
     k = effects.notna().sum(axis=1)
     q = (weights * (effects.sub(beta_fe, axis=0)) ** 2).sum(axis=1, min_count=1)
@@ -73,7 +74,7 @@ def fixed_effect_meta(
     )
     se_re = np.sqrt(1.0 / weights_re.sum(axis=1, min_count=1))
     z_re = beta_re / se_re
-    p_re = np.clip(2.0 * chi2.sf(z_re.abs() ** 2, df=1), 0.0, 1.0)
+    p_re = np.clip(chi2.sf(z_re.abs() ** 2, df=1), 0.0, 1.0)
 
     out = pd.DataFrame(
         {

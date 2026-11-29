@@ -28,22 +28,22 @@ batch adjustment (p < 0.05). Reference genes are proposed separately.
 
 | Gene | Direction | Biological axis | Meta log2FC | Validation one-sided P | Batch-adjusted P | MCI meta FDR |
 |---|---|---|---:|---:|---:|---:|
-| SORL1 | Up | AD risk / endosomal trafficking | 0.231 | 1.04e-02 | 3.94e-02 | 1.90e-11 |
-| ITGAX | Up | Myeloid / dendritic | 0.251 | 1.27e-03 | 1.99e-02 | 6.62e-11 |
-| SLC11A1 | Up | Macrophage activation | 0.240 | 5.02e-03 | 5.26e-03 | 6.71e-05 |
-| TCIRG1 | Up | Lysosomal V-ATPase / immune | 0.271 | 1.12e-04 | 3.32e-03 | 1.39e-16 |
-| DYSF | Up | Monocyte membrane repair | 0.239 | 4.64e-07 | 2.12e-04 | 1.56e-05 |
-| CRISPLD2 | Up | Inflammatory secreted protein | 0.223 | 3.91e-05 | 2.40e-04 | 4.03e-03 |
-| NDUFA1 | Down | Mitochondrial complex I | -0.668 | 4.82e-04 | 1.05e-02 | 7.78e-23 |
-| NDUFS5 | Down | Mitochondrial complex I | -0.553 | 7.08e-04 | 2.03e-03 | 1.22e-20 |
-| ATP5ME | Down | Mitochondrial complex V | -0.445 | 7.60e-05 | 1.23e-02 | 7.41e-17 |
-| TOMM7 | Down | Mitochondrial import | -0.684 | 1.19e-04 | 3.69e-03 | 3.16e-16 |
-| RPS25 | Down | 40S ribosome | -0.536 | 2.31e-04 | 2.67e-04 | 1.50e-22 |
-| RPL35 | Down | 60S ribosome | -0.306 | 1.25e-04 | 1.06e-03 | 5.80e-15 |
-| EIF3E | Down | Translation initiation | -0.463 | 3.62e-07 | 1.02e-03 | 9.27e-16 |
-| ZMAT2 | Down | Spliceosome / RNA metabolism | -0.314 | 5.98e-06 | 4.70e-03 | 1.84e-07 |
-| GIMAP7 | Down | Lymphocyte GTPase | -0.439 | 8.08e-05 | 2.68e-02 | 6.22e-14 |
-| FCER1A | Down | Dendritic cell marker | -0.350 | 5.94e-05 | 1.16e-02 | 4.73e-09 |
+| SORL1 | Up | AD risk / endosomal trafficking | 0.231 | 1.04e-02 | 3.94e-02 | 2.67e-09 |
+| ITGAX | Up | Myeloid / dendritic | 0.251 | 1.27e-03 | 1.99e-02 | 3.48e-09 |
+| SLC11A1 | Up | Macrophage activation | 0.240 | 5.02e-03 | 5.26e-03 | 2.72e-04 |
+| TCIRG1 | Up | Lysosomal V-ATPase / immune | 0.271 | 1.12e-04 | 3.32e-03 | 2.94e-13 |
+| DYSF | Up | Monocyte membrane repair | 0.239 | 4.64e-07 | 2.12e-04 | 7.43e-05 |
+| CRISPLD2 | Up | Inflammatory secreted protein | 0.223 | 3.91e-05 | 2.40e-04 | 5.33e-03 |
+| NDUFA1 | Down | Mitochondrial complex I | -0.668 | 4.82e-04 | 1.05e-02 | 4.42e-18 |
+| NDUFS5 | Down | Mitochondrial complex I | -0.553 | 7.08e-04 | 2.03e-03 | 1.99e-16 |
+| ATP5ME | Down | Mitochondrial complex V | -0.445 | 7.60e-05 | 1.23e-02 | 2.28e-13 |
+| TOMM7 | Down | Mitochondrial import | -0.684 | 1.19e-04 | 3.69e-03 | 5.79e-13 |
+| RPS25 | Down | 40S ribosome | -0.536 | 2.31e-04 | 2.67e-04 | 5.98e-18 |
+| RPL35 | Down | 60S ribosome | -0.306 | 1.25e-04 | 1.06e-03 | 4.31e-12 |
+| EIF3E | Down | Translation initiation | -0.463 | 3.62e-07 | 1.02e-03 | 9.51e-13 |
+| ZMAT2 | Down | Spliceosome / RNA metabolism | -0.314 | 5.98e-06 | 4.70e-03 | 3.48e-06 |
+| GIMAP7 | Down | Lymphocyte GTPase | -0.439 | 8.08e-05 | 2.68e-02 | 3.31e-11 |
+| FCER1A | Down | Dendritic cell marker | -0.350 | 5.94e-05 | 1.16e-02 | 1.71e-07 |
 
 **Note on symbols:** `ATP5ME` was annotated as `ATP5I` on the microarray platform; use the
 current HGNC symbol **ATP5ME** for primer ordering.

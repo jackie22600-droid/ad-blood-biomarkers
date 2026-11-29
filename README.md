@@ -20,7 +20,8 @@ identify candidate biomarkers for Alzheimer's disease (AD) and mild cognitive im
   (one-sided p < 0.05) and two-cohort meta-analysis; 96.8% direction concordance and
   Spearman rho = 0.94 among discovery DEGs.
 - **Independent validation (GSE140829):** 133 of 142 candidates measured; 127 (95.5%)
-  same direction; **105 (78.9%) one-sided p < 0.05**; 85 after batch adjustment.
+  same direction; **105 (78.9%) one-sided p < 0.05**; 85 met the threshold in a
+  separate batch-adjusted model (75 overlap with the nominal set).
 - **Early signature:** 131 early candidates; 123 measurable in GSE140829; 105 nominally
   validated. This is a cross-sectional MCI association, not prediction of progression.
 - **Biology:** down-regulated ribosome/translation/RNA metabolism and mitochondrial

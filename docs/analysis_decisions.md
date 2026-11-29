@@ -168,9 +168,16 @@ for selection.
   differential-expression analysis was run** and it was not used for ranking or selection.
 - **Replicated candidates:** 142
 - **Early candidates:** 131
-- **Candidate table SHA256:** `46e8b4c6b5fe4129f40c4dfecc79bd7bbe09d62cbea31b21351f6df0de5c5b4a`
-- **Git commit:** `5221b2cdb546c13376ab1cc3641e82f2cac01870`
-- **Git tag:** `freeze-2026-11-29`
+- **Candidate table SHA256 (post-correction):** `9fe95a77cd68bf2dfeb492d86c2312210b42f1be8be8f5866bccde30ad152ec0`
+- **Original freeze commit:** `5221b2cdb546c13376ab1cc3641e82f2cac01870`
+- **Original freeze tag:** `freeze-2026-11-29`
+- **Post-freeze correction (2026-11-30):** MCI contrast `se_raw` and the two-sided
+  meta-analysis p-value were corrected. The 142-AD-candidate list and 131 early candidates
+  were unchanged; 141/142 remained significant in MCI meta-analysis; MCI meta FDR < 0.05
+  changed from 5,734 to 5,693 genes; independent validation remained 105 nominal and 85
+  batch-adjusted (75 overlap). Details in `docs/review_response.md` and
+  `tests/test_meta.py`.
+- **Corrected analysis commit/tag:** recorded in the manifest after the final commit.
 - **Manifest:** `data/metadata/candidate_freeze_manifest.json`
 
 ## Deviations
@@ -182,4 +189,4 @@ for selection.
 | 2026-11-29 | Probe variance > 0.1 | Keep top 75% of probes by variance | A 0.1 variance cutoff retained only 1,000-2,900 genes; top 75% retains ~13,000-18,000 genes and is data-adaptive |
 | 2026-11-30 | Internal nested CV with fixed panel (0.83) | Honest nested feature selection: 0.828 ± 0.006; apparent fixed-panel 0.830 retained as optimistic comparator | Feature selection and cohort standardization were previously done before splitting; the corrected pipeline re-estimates both inside each outer fold |
 | 2026-11-30 | Primary model elastic-net logistic regression | L2 logistic regression with C grid | Small fixed panel; L2 gives stable coefficients and the external comparison is the main endpoint |
-| 2026-11-30 | Fig. 4 "replication pass = 156" | Flow from 482 discovery DEGs → 142 replicated → 133 measurable → 105 validated → 85 batch-adjusted; 156 is the count among all 12,018 common genes | 156 was not the numerator from 482; the corrected flow matches the discovery-DEG denominator |
+| 2026-11-30 | Fig. 4 "replication pass = 156" | Flow from 482 discovery DEGs → 142 replicated → 133 measurable, then two alternative validation models: 105 nominal and 85 batch-adjusted (overlap 75); 156 is the count among all 12,018 common genes | 156 was not the numerator from 482; 85 is not a subset of 105, so the two validation models are shown as branches |

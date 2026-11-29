@@ -104,6 +104,25 @@ def main() -> None:
         tables_dir / "validation_AD_GSE140829_batch_adjusted.csv", encoding="utf-8"
     )
 
+    nominal_genes = set(
+        ad_validation.index[ad_validation["nominally_validated"]]
+    )
+    batch_genes = set(
+        batch_ad_validation.index[batch_ad_validation["nominally_validated"]]
+    )
+    overlap = sorted(nominal_genes & batch_genes)
+    pd.DataFrame(
+        {
+            "gene_symbol": sorted(nominal_genes | batch_genes),
+            "nominal_validated": [
+                gene in nominal_genes for gene in sorted(nominal_genes | batch_genes)
+            ],
+            "batch_adjusted_validated": [
+                gene in batch_genes for gene in sorted(nominal_genes | batch_genes)
+            ],
+        }
+    ).to_csv(tables_dir / "validation_overlap_GSE140829.csv", index=False)
+
     summary = {
         "accession": ACCESSION,
         "n_samples_primary": int(results["AD_vs_CTL"]["n_samples"].iloc[0]),
@@ -121,6 +140,7 @@ def main() -> None:
         "n_early_validated_with_effect": int(mci_validation["validated_with_effect"].sum()),
         "n_measured_batch_adjusted": int(batch_ad_validation["measured"].sum()),
         "n_validated_batch_adjusted": int(batch_ad_validation["nominally_validated"].sum()),
+        "n_overlap_nominal_batch": len(overlap),
         "batch_design_notes": batch_prepared.notes,
         "validation_sha256_placeholder": None,
     }

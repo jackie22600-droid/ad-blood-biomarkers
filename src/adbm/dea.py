@@ -239,19 +239,21 @@ def run_limma(
     fit = e_bayes(fit, trend=trend, robust=robust)
 
     genes = pd.Index(fit["genes"], name="gene_symbol")
-    raw = pd.DataFrame(
-        {
-            "se_raw": fit["stdev_unscaled"][:, 0] * fit["sigma"],
-            "df_residual": fit["df_residual"],
-            "moderated_t": fit["t"][:, 0],
-            "moderated_p": fit["p_value"][:, 0],
-        },
-        index=genes,
-    )
+    contrast_names = list(fit["contrast_names"])
 
     results: dict[str, pd.DataFrame] = {}
     lambdas: dict[str, float] = {}
-    for name in contrast_matrix.columns:
+    for contrast_index, name in enumerate(contrast_names):
+        # Each contrast has its own unscaled standard error column.
+        raw = pd.DataFrame(
+            {
+                "se_raw": fit["stdev_unscaled"][:, contrast_index] * fit["sigma"],
+                "df_residual": fit["df_residual"],
+                "moderated_t": fit["t"][:, contrast_index],
+                "moderated_p": fit["p_value"][:, contrast_index],
+            },
+            index=genes,
+        )
         table = top_table(
             fit, coef=name, number=expression.shape[0], adjust_method="BH"
         )

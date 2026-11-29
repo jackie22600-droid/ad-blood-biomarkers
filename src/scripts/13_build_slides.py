@@ -191,27 +191,27 @@ def main() -> None:
     slide = _add_slide(prs)
     _title(slide, "Discovery and replication: 142 reproducible candidates")
     _accent_bar(slide)
-    _image(slide, FIGURES / "fig4_concordance.png", 0.5, 1.55, width=8.4)
+    _image(slide, FIGURES / "fig4_concordance.png", 0.25, 1.55, width=9.1)
     _bullets(
         slide,
         [
             ("482 discovery DEGs", "FDR < 0.05, |log2FC| ≥ 0.2"),
-            ("156 replication pass", "same direction, one-sided p < 0.05"),
-            ("142 replicated", "also pass two-cohort meta-analysis"),
-            ("96.8% concordance", "ρ = 0.94 among DEGs"),
+            ("142 replicated", "replication + two-cohort meta-analysis"),
+            ("133 measurable in GSE140829", "candidate validation set"),
+            ("105 nominal / 85 batch-adjusted", "separate models; overlap = 75"),
         ],
         top=1.75,
-        left=9.0,
-        width=4.0,
+        left=9.55,
+        width=3.5,
         height=4.8,
-        size=15,
+        size=13,
     )
-    note = slide.shapes.add_textbox(Inches(0.8), Inches(6.35), Inches(8.0), Inches(0.4))
+    note = slide.shapes.add_textbox(Inches(0.8), Inches(6.2), Inches(8.3), Inches(0.6))
     frame = note.text_frame
     frame.clear()
     p = frame.paragraphs[0]
-    p.text = "Candidate list frozen before GSE140829 was analyzed."
-    p.font.size = Pt(12)
+    p.text = "Candidate list frozen before GSE140829; 96.8% direction concordance."
+    p.font.size = Pt(11)
     p.font.color.rgb = SECONDARY
     p.font.name = "Arial"
     _footer(slide, 5)
@@ -224,7 +224,7 @@ def main() -> None:
         slide,
         [
             ("133 of 142 candidates measured", "127 (95.5%) changed in the same direction."),
-            ("105 (78.9%) validated", "one-sided p < 0.05; 85 after batch adjustment."),
+            ("105 (78.9%) nominal", "one-sided p < 0.05; 85 in the batch-adjusted model (overlap 75)."),
             ("131 early candidates", "123 measurable and 105 validated; 141 of 142 AD candidates were also significant in MCI meta-analysis."),
             ("Effect sizes were smaller", "VST-normalized validation: only 14 candidates with |log2FC| ≥ 0.2; direction was the robust signal."),
         ],
@@ -249,7 +249,7 @@ def main() -> None:
     _bullets(
         slide,
         [
-            ("Internal 0.83 ± 0.01", "honest nested selection; apparent 0.83"),
+            ("Internal 0.83 ± 0.01", "internal sensitivity; apparent 0.83"),
             ("External AUC 0.57 / 0.58", "AD / MCI"),
             ("APOE + age + sex 0.67", "AD; panel adds ~0"),
             ("MCI panel adds ~0.04", "0.563 → 0.602"),

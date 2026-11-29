@@ -10,11 +10,11 @@
 
 **方法**：用 limma 線性模型調整年齡與性別；固定效果統合分析；CTL→MCI→AD 的 ordinal trend；GO/KEGG/Reactome 富集；ssGSEA 白血球組成；nested cross-validation 機器學習；以及 APOE benchmark。也做了 SVA、批次、probe collapse、離群值與性別不一致的敏感度分析。
 
-**結果**：發現世代有 482 個基因通過 FDR 與效果量門檻；142 個在 GSE63061 重複並通過統合分析。凍結後，133 個在 GSE140829 可測，其中 127 個同方向、105 個 one-sided p < 0.05；批次調整後仍有 85 個。131 個早期候選在 MCI 已出現，141/142 的 AD 候選也在 MCI 統合中顯著。
+**結果**：發現世代有 482 個基因通過 FDR 與效果量門檻；142 個在 GSE63061 重複並通過統合分析。凍結後，133 個在 GSE140829 可測，其中 127 個同方向、105 個 one-sided p < 0.05；另一個批次調整模型中有 85 個達門檻（與 nominal 105 重疊 75 個）。131 個早期候選在 MCI 已出現，141/142 的 AD 候選也在 MCI 統合中顯著。
 
 **生物學**：下調集中在核糖體、轉譯、RNA 代謝與粒線體 OXPHOS；上調集中在嗜中性球脫顆粒、先天免疫、TNF 與 IL-4/IL-13。M2 macrophage 分數在三個世代都較高。
 
-**誠實的結果**：honest nested feature-selection CV 的內部 AUC 是 0.83 ± 0.01（apparent fixed-panel 0.83），但外部只有 0.57（AD）與 0.58（MCI）。內部穩定是因為每次摺內都選到同一組基因，不是洩漏。APOE + 年齡 + 性別在 AD 達到 0.67，transcript panel 幾乎沒有增量；MCI 約增加 0.04。這告訴我：候選基因有生物學訊號，但目前的 microarray panel 不是可用的臨床分類器。
+**誠實的結果**：honest nested feature-selection CV 的內部 AUC 是 0.83 ± 0.01（internal sensitivity；apparent fixed-panel 0.83），但外部只有 0.57（AD）與 0.58（MCI）。外部固定 panel 的 AUC 才是最重要的轉移結果。APOE + 年齡 + 性別在 AD 達到 0.67，transcript panel 幾乎沒有增量；MCI 約增加 0.04。這告訴我：候選基因有生物學訊號，但目前的 microarray panel 不是可用的臨床分類器。
 
 **限制**：橫斷面、沒有 MCI 轉 AD 的追蹤、血液不是腦、λ 偏高、沒有藥物/共病/RNA 品質資料、沒有濕實驗驗證。
 
@@ -30,11 +30,11 @@ Professor, I would like to introduce a completed independent project on blood tr
 
 **Methods.** limma-style models adjusted for age and sex; fixed-effect meta-analysis; an ordinal CTL-to-MCI-to-AD trend; GO/KEGG/Reactome enrichment; ssGSEA leukocyte composition; nested cross-validated machine learning; and an APOE benchmark. I also ran SVA, batch, probe-collapse, outlier, and sex-discordance sensitivity analyses.
 
-**Results.** Discovery yielded 482 genes at FDR < 0.05 and |log2FC| ≥ 0.2; 142 replicated in GSE63061 and passed two-cohort meta-analysis. After freezing, 133 were measured in GSE140829; 127 changed in the same direction and 105 met one-sided p < 0.05; 85 survived batch adjustment. 131 early candidates were already present in MCI, and 141 of 142 AD candidates were significant in MCI meta-analysis.
+**Results.** Discovery yielded 482 genes at FDR < 0.05 and |log2FC| ≥ 0.2; 142 replicated in GSE63061 and passed two-cohort meta-analysis. After freezing, 133 were measured in GSE140829; 127 changed in the same direction and 105 met one-sided p < 0.05; in a separate batch-adjusted model, 85 met the threshold (75 overlap with the nominal set). 131 early candidates were already present in MCI, and 141 of 142 AD candidates were significant in MCI meta-analysis.
 
 **Biology.** Down-regulated genes were dominated by ribosome, translation, RNA metabolism, and mitochondrial OXPHOS; up-regulated genes by neutrophil degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2 macrophage scores were higher in AD in all three cohorts.
 
-**The honest result.** A fully nested feature-selection CV gave an internal AUC of 0.83 ± 0.01 (apparent fixed-panel 0.83); the stability came from selecting the same genes across folds, not leakage. External AUC was only 0.57 for AD and 0.58 for MCI. APOE plus age and sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, it added about 0.04. So the candidates carry biological signal, but the microarray panel is not a usable clinical classifier.
+**The honest result.** A fully nested feature-selection CV gave an internal AUC of 0.83 ± 0.01 (internal sensitivity; apparent fixed-panel 0.83). External AUC was only 0.57 for AD and 0.58 for MCI; the external fixed-panel AUC is the relevant translation result. APOE plus age and sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, it added about 0.04. So the candidates carry biological signal, but the microarray panel is not a usable clinical classifier.
 
 **Limitations.** Cross-sectional design, no MCI conversion follow-up, blood rather than brain, high genomic inflation, no medication/comorbidity/RNA-quality data, and no wet-lab validation.
 

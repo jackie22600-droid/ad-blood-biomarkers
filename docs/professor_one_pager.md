@@ -23,10 +23,10 @@ Blood is accessible, but blood transcriptomic biomarkers have a reproducibility 
 ## Key findings
 
 1. **142 replicated candidates**; 482 discovery DEGs (FDR < 0.05, |log2FC| ≥ 0.2), 96.8% direction concordance, effect-size Spearman ρ = 0.94 among DEGs.
-2. **105 of 133 measured candidates validated** in GSE140829 (same direction, one-sided p < 0.05); 85 after batch adjustment.
+2. **105 of 133 measured candidates validated** in GSE140829 (same direction, one-sided p < 0.05); 85 met the threshold in a separate batch-adjusted model (75 overlap with the nominal set).
 3. **131 early candidates**; 123 measurable in GSE140829 and 105 nominally validated. 141/142 AD candidates were also significant in MCI meta-analysis. This is a cross-sectional MCI association, not prediction of progression.
 4. **Biology:** down-regulated ribosome/translation/RNA metabolism and mitochondrial OXPHOS genes; up-regulated neutrophil degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2 macrophage scores higher in AD in all three cohorts.
-5. **ML reality check:** honest nested feature-selection AUC 0.83 ± 0.01 (apparent fixed-panel 0.83), but external AUC only 0.57 (AD) and 0.58 (MCI). The internal stability came from a stable selected gene set, not leakage. APOE + age + sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, the panel added ~0.04 AUC.
+5. **ML reality check:** honest nested feature-selection AUC 0.83 ± 0.01 (internal sensitivity analysis; apparent fixed-panel 0.83), but external AUC only 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, the panel added ~0.04 AUC.
 
 ## Limitations
 

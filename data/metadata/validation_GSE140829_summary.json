@@ -15,6 +15,7 @@
   "n_early_validated_with_effect": 34,
   "n_measured_batch_adjusted": 133,
   "n_validated_batch_adjusted": 85,
+  "n_overlap_nominal_batch": 75,
   "batch_design_notes": [
     "Batch column 'batch': 19 levels; 5 merged into 'other'"
   ],

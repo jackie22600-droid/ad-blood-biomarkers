@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-11-29T14:29:47.481308+00:00",
-  "git_commit": "5221b2cdb546c13376ab1cc3641e82f2cac01870",
+  "created_utc": "2026-11-29T16:13:59.020599+00:00",
+  "git_commit": "378796ca9886f202947eae97c1e4e63be242f3df",
   "cohorts_used_for_selection": [
     "GSE63060",
     "GSE63061"
@@ -23,12 +23,11 @@
   "input_sha256": {
     "GSE63060_AD": "aaa361b4e0ac5e147b5467919a3d62f8d07712265df30f3b8dbd3a614100a189",
     "GSE63061_AD": "b20909c929d305cc62fda383abe06b3b9917573a39fd7d385c30d55ce5a14eeb",
-    "GSE63060_MCI": "e7bcead7bd2792223f29c2a26af5430c79a07155f12234b0bc319ae8598b0ecf",
-    "GSE63061_MCI": "de907a4207f308661054645c096a41e3df718f384ef83de6789718bb0c37202a",
+    "GSE63060_MCI": "f7724e1290d5c73d82b1a85b9b1c1d7b3d74234bb2fe6ad226aad1ce53107890",
+    "GSE63061_MCI": "516d17306f34436ccf3d4d037a6a1a744859fea24b55fbb5475d1c0435efb8ea",
     "GSE63060_trend": "1c754fd55159b269f53ee8ab5f3d5d24051c54f66aee03e2752a6dc53e292e34",
     "GSE63061_trend": "fab105bc00bccf32663656278ab3dfff22e37cc132b14a3ee302b9d606b2ae33"
   },
-  "candidate_table_sha256": "46e8b4c6b5fe4129f40c4dfecc79bd7bbe09d62cbea31b21351f6df0de5c5b4a",
-  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
-  "git_tag": "freeze-2026-11-29"
+  "candidate_table_sha256": "9fe95a77cd68bf2dfeb492d86c2312210b42f1be8be8f5866bccde30ad152ec0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
 }

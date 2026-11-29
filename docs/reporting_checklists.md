@@ -41,9 +41,9 @@
 | 8. Predictors | Done | Top-20 frozen candidates for external validation; honest CV re-selects within outer folds |
 | 9. Sample size | Partly | All available; no formal power calculation |
 | 10. Missing data | Done | Complete-case; APOE missing 12 |
-| 11. Model development | Done | Honest nested feature selection + C grid; apparent fixed-panel comparator |
+| 11. Model development | Done | Internal sensitivity: nested feature selection + C grid; apparent fixed-panel comparator |
 | 12. Model specification | Done | L2 logistic regression |
-| 13. Performance | Done | Internal honest AUC 0.828 ± 0.006; external AUC 0.573 (AD), 0.584 (MCI); CI, sensitivity, specificity, Brier |
+| 13. Performance | Done | Internal sensitivity AUC 0.828 ± 0.006; external AUC 0.573 (AD), 0.584 (MCI); CI, sensitivity, specificity, Brier |
 | 14. Calibration | Partly | Brier reported; calibration curve not in main figure |
 | 15. Model update | N/A | No updating |
 | 16. Validation | Done | Independent cohort; control standardization; all-sample sensitivity |
