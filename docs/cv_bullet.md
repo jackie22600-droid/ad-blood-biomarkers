@@ -9,6 +9,7 @@ Independent research project · 2026
 - Identified 142 replicated candidate genes and validated 105 of 133 measured candidates in an independent cohort (same-direction, one-sided p < 0.05); 85 remained significant after batch adjustment.
 - Integrated limma-based differential expression, fixed-effect meta-analysis, GO/KEGG/Reactome enrichment, ssGSEA leukocyte composition, ordinal trend testing, nested cross-validated machine learning, and APOE benchmarking.
 - Built a reproducible Python pipeline with a SHA256-frozen candidate list, version-locked environment, and automated figures/tables; authored a 3,700-word manuscript.
+- Code and documentation: https://github.com/jackie22600-droid/ad-blood-biomarkers
 
 ## 中文
 

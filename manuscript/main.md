@@ -144,7 +144,7 @@ In conclusion, this reanalysis identifies a reproducible blood signature charact
 
 # Data and code availability
 
-All data are public GEO accessions GSE63060, GSE63061, and GSE140829. Analysis code, configuration, tables, figures, and the candidate-freeze manifest are available in the project repository. Raw GEO files and large expression matrices are not committed.
+All data are public GEO accessions GSE63060, GSE63061, and GSE140829. Analysis code, configuration, tables, figures, and the candidate-freeze manifest are available at https://github.com/jackie22600-droid/ad-blood-biomarkers. Raw GEO files and large expression matrices are not committed.
 
 # References
 

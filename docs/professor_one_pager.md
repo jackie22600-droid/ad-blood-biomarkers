@@ -39,4 +39,4 @@ Cross-sectional; no MCI conversion labels; blood not brain; microarray and VST s
 - How do cell composition, medication, and RNA quality affect the signal?
 - I would value guidance on assay design, prospective cohort access, and whether this is suitable for a student journal/conference or a preprint.
 
-**Code and full manuscript:** `github.com/<your-account>/ad-blood-biomarkers` (to be linked)
+**Code and full manuscript:** https://github.com/jackie22600-droid/ad-blood-biomarkers

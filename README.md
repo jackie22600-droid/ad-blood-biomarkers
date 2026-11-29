@@ -1,6 +1,7 @@
 # Blood Transcriptomic Biomarkers for Early Alzheimer's Disease
 
-**Status:** analysis complete, manuscript draft available.
+**Status:** analysis complete, manuscript draft available.  
+**Repository:** https://github.com/jackie22600-droid/ad-blood-biomarkers
 
 A pre-specified, reproducible reanalysis of three public whole-blood microarray cohorts to
 identify candidate biomarkers for Alzheimer's disease (AD) and mild cognitive impairment
@@ -119,4 +120,4 @@ replication; no wet-lab validation; weak cross-platform ML transfer.
 ## Data and code availability
 
 - Data: NCBI GEO accessions GSE63060, GSE63061, GSE140829.
-- Code: this repository. Add the public URL after the first GitHub push.
+- Code: https://github.com/jackie22600-droid/ad-blood-biomarkers
