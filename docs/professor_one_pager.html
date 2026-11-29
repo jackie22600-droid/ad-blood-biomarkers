@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Blood transcriptomic biomarkers for early Alzheimer's
+disease</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="one_pager.css" />
+</head>
+<body>
+<h1
+id="blood-transcriptomic-biomarkers-for-early-alzheimers-disease">Blood
+transcriptomic biomarkers for early Alzheimer’s disease</h1>
+<p><strong>A multi-cohort reanalysis with pre-specified independent
+validation</strong></p>
+<h2 id="the-question">The question</h2>
+<p>Can we find blood transcripts that are reproducibly altered in
+Alzheimer’s disease (AD), and are those changes already present in mild
+cognitive impairment (MCI)?</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>Blood is accessible, but blood transcriptomic biomarkers have a
+reproducibility problem. Many published candidates are selected and
+tested in the same cohort, or are confounded by age, sex, leukocyte
+composition, or APOE. A clean discovery–replication–validation design is
+needed before any candidate is taken seriously.</p>
+<h2 id="what-i-did">What I did</h2>
+<ul>
+<li><strong>Discovery:</strong> GSE63060 (AD 145, MCI 80, controls
+104).</li>
+<li><strong>Replication:</strong> GSE63061 (AD 139, MCI 109, controls
+134).</li>
+<li><strong>Independent validation:</strong> GSE140829 (AD 204, MCI 134,
+controls 249).</li>
+<li>Froze the candidate list after GSE63060 + GSE63061; GSE140829 was
+not analyzed until after the freeze.</li>
+<li>limma-style models adjusted for age and sex; fixed-effect
+meta-analysis; ordinal CTL→MCI→AD trend.</li>
+<li>GO/KEGG/Reactome enrichment; ssGSEA leukocyte composition; nested
+cross-validated ML; APOE benchmark.</li>
+<li>Sensitivity analyses: SVA, batch, probe collapse, outliers, sex
+discordance.</li>
+</ul>
+<h2 id="key-findings">Key findings</h2>
+<ol type="1">
+<li><strong>142 replicated candidates</strong>; 482 discovery DEGs (FDR
+&lt; 0.05, |log2FC| ≥ 0.2), 96.8% direction concordance, effect-size
+Spearman ρ = 0.94 among DEGs.</li>
+<li><strong>105 of 133 measured candidates validated</strong> in
+GSE140829 (same direction, one-sided p &lt; 0.05); 85 after batch
+adjustment.</li>
+<li><strong>131 early candidates</strong>; 141/142 AD candidates were
+also significant in MCI meta-analysis.</li>
+<li><strong>Biology:</strong> down-regulated ribosome/translation/RNA
+metabolism and mitochondrial OXPHOS genes; up-regulated neutrophil
+degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2
+macrophage scores higher in AD in all three cohorts.</li>
+<li><strong>ML reality check:</strong> internal nested CV AUC 0.83, but
+external AUC only 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached
+0.67 for AD; the transcript panel added essentially nothing. For MCI,
+the panel added ~0.04 AUC.</li>
+</ol>
+<h2 id="limitations">Limitations</h2>
+<p>Cross-sectional; no MCI conversion labels; blood not brain;
+microarray and VST scale differences; high genomic inflation (λ
+3.0–5.6); no medication/comorbidity/RNA-quality data; APOE unavailable
+in discovery; no wet-lab validation. The candidate panel is
+<strong>not</strong> a clinical diagnostic test.</p>
+<h2 id="what-i-would-like-to-learn-next-steps">What I would like to
+learn / next steps</h2>
+<ul>
+<li>Which of the 142 candidates are robust at the protein level in
+plasma?</li>
+<li>Can a small qPCR or targeted panel be measured in a prospective MCI
+cohort with conversion outcomes?</li>
+<li>How do cell composition, medication, and RNA quality affect the
+signal?</li>
+<li>I would value guidance on assay design, prospective cohort access,
+and whether this is suitable for a student journal/conference or a
+preprint.</li>
+</ul>
+<p><strong>Code and full manuscript:</strong>
+<code>github.com/&lt;your-account&gt;/ad-blood-biomarkers</code> (to be
+linked)</p>
+</body>
+</html>
