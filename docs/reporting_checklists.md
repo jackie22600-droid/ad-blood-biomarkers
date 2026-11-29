@@ -38,7 +38,7 @@
 | 5. Data sources | Done | GSE63060/61 training; GSE140829 validation |
 | 6. Participants | Done | AD/CTL for training; AD/MCI/CTL validation |
 | 7. Outcome | Done | Diagnosis |
-| 8. Predictors | Done | Top-20 frozen candidates for external validation; honest CV re-selects within outer folds |
+| 8. Predictors | Done | Top-20 frozen candidates for external validation; internal sensitivity CV re-selects within outer folds |
 | 9. Sample size | Partly | All available; no formal power calculation |
 | 10. Missing data | Done | Complete-case; APOE missing 12 |
 | 11. Model development | Done | Internal sensitivity: nested feature selection + C grid; apparent fixed-panel comparator |

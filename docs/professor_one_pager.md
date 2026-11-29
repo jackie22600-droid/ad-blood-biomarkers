@@ -15,9 +15,10 @@ Blood is accessible, but blood transcriptomic biomarkers have a reproducibility 
 - **Discovery:** GSE63060 (AD 145, MCI 80, controls 104).
 - **Replication:** GSE63061 (AD 139, MCI 109, controls 134).
 - **Independent validation:** GSE140829 (AD 204, MCI 134, controls 249).
+- **Total:** 1,304 available; 1,298 included in the primary analysis (6 atypical GSE63061 labels excluded).
 - Froze the candidate list after GSE63060 + GSE63061; GSE140829 was not analyzed until after the freeze.
 - limma-style models adjusted for age and sex; fixed-effect meta-analysis; ordinal CTL→MCI→AD trend.
-- GO/KEGG/Reactome enrichment; ssGSEA leukocyte composition; nested cross-validated ML; APOE benchmark.
+- GO/KEGG/Reactome enrichment; ssGSEA marker-score analysis; nested cross-validated ML; APOE benchmark.
 - Sensitivity analyses: SVA, batch, probe collapse, outliers, sex discordance.
 
 ## Key findings
@@ -25,8 +26,8 @@ Blood is accessible, but blood transcriptomic biomarkers have a reproducibility 
 1. **142 replicated candidates**; 482 discovery DEGs (FDR < 0.05, |log2FC| ≥ 0.2), 96.8% direction concordance, effect-size Spearman ρ = 0.94 among DEGs.
 2. **105 of 133 measured candidates validated** in GSE140829 (same direction, one-sided p < 0.05); 85 met the threshold in a separate batch-adjusted model (75 overlap with the nominal set).
 3. **131 early candidates**; 123 measurable in GSE140829 and 105 nominally validated. 141/142 AD candidates were also significant in MCI meta-analysis. This is a cross-sectional MCI association, not prediction of progression.
-4. **Biology:** down-regulated ribosome/translation/RNA metabolism and mitochondrial OXPHOS genes; up-regulated neutrophil degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2 macrophage scores higher in AD in all three cohorts.
-5. **ML reality check:** honest nested feature-selection AUC 0.83 ± 0.01 (internal sensitivity analysis; apparent fixed-panel 0.83), but external AUC only 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, the panel added ~0.04 AUC.
+4. **Biology:** down-regulated ribosome/translation/RNA metabolism and mitochondrial OXPHOS genes; up-regulated neutrophil degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2 macrophage marker scores were higher in AD in all three cohorts; these are enrichment scores, not measured cell proportions.
+5. **ML reality check:** internal sensitivity AUC 0.83 ± 0.01 with feature re-selection inside outer folds (apparent fixed-panel 0.83), but external AUC only 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached 0.67 for AD; the transcript panel added essentially nothing. For MCI, the panel added ~0.04 AUC.
 
 ## Limitations
 

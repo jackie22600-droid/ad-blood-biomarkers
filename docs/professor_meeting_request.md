@@ -18,21 +18,28 @@ overlap 75) and **Figure 6** (internal sensitivity estimate, weak external AUC, 
 benchmark). The narrative is: the expression direction reproduces across cohorts, but the
 sample-level classifier does not transfer and does not beat APOE + age + sex.
 
+**One-sentence opener:** In external data, 127 of 133 measurable candidates changed in the
+same direction, but the fixed panel reached only AUC 0.573 for AD.
+
 ## Email — English
 
-**Subject:** 30-minute meeting request: blood transcriptomic biomarkers for early Alzheimer's disease
+**Subject:** 30-minute meeting request: blood transcriptomic signatures of Alzheimer's disease and mild cognitive impairment
 
 Dear Professor [Surname],
 
 I am a third-year biomedical science student interested in Alzheimer's disease biomarkers
 and reproducible bioinformatics. I recently completed an independent, pre-specified
 reanalysis of three public whole-blood microarray cohorts (GSE63060, GSE63061, GSE140829;
-n = 1,304) and would value your feedback.
+1,304 available, 1,298 included in primary analysis) and would value your feedback.
+
+In external data, 127 of 133 measurable candidates changed in the same direction, but the
+fixed panel reached only AUC 0.573 for AD.
 
 I used GSE63060 and GSE63061 to discover and replicate candidate transcripts, froze the
 candidate list, and then validated it once in GSE140829. The analysis identified 142
 replicated candidates; 105 of 133 measured candidates changed in the same direction with
-one-sided p < 0.05 in the independent cohort. The signal is dominated by ribosomal/
+one-sided p < 0.05 in the independent cohort; in a separate batch-adjusted model, 85 met
+the threshold (75 overlap). The signal is dominated by ribosomal/
 translational and mitochondrial suppression, with innate immune activation. I also tested
 a transcript panel: an internal sensitivity analysis with nested feature selection gave AUC 0.83 ± 0.01 (apparent fixed-panel 0.83), but external AUC was only 0.57–0.58,
 and APOE plus age and sex outperformed the panel for AD. I have reported this honestly
@@ -57,13 +64,15 @@ https://github.com/jackie22600-droid/ad-blood-biomarkers
 
 ## Email — 中文
 
-**主旨：** 請求 30 分鐘面談：阿茲海默症早期血液轉錄體生物標記
+**主旨：** 請求 30 分鐘面談：阿茲海默症與輕度認知障礙的血液轉錄體簽名
 
 [教授姓氏] 教授您好：
 
-我是生物醫學系大三學生，對阿茲海默症生物標記與可重現的生物資訊分析有興趣。我最近完成了一個獨立、預先指定分析計畫的研究：重新分析三個公開全血微陣列世代（GSE63060、GSE63061、GSE140829；n = 1,304），想請您指正。
+我是生物醫學系大三學生，對阿茲海默症生物標記與可重現的生物資訊分析有興趣。我最近完成了一個獨立、預先指定分析計畫的研究：重新分析三個公開全血微陣列世代（GSE63060、GSE63061、GSE140829；1,304 筆可用，1,298 筆納入主要分析），想請您指正。
 
-我用 GSE63060 與 GSE63061 做發現與重複，凍結候選名單後，才在 GSE140829 做一次獨立驗證。結果找到 142 個可重複候選；133 個可測基因中有 105 個在獨立世代同方向且 one-sided p < 0.05。訊號主要是核糖體/轉譯與粒線體下調，加上先天免疫活化。我也測試了 transcript panel：nested feature selection 的內部敏感度分析 AUC 是 0.83 ± 0.01（apparent fixed-panel 0.83），但外部只有 0.57–0.58；APOE + 年齡 + 性別在 AD 的表現反而較好。我沒有把它包裝成臨床診斷工具，而是如實報告這個限制。
+外部資料中，133 個可測候選有 127 個方向一致，但固定 panel 對 AD 的 AUC 只有 0.573。
+
+我用 GSE63060 與 GSE63061 做發現與重複，凍結候選名單後，才在 GSE140829 做一次獨立驗證。結果找到 142 個可重複候選；133 個可測基因中有 105 個在獨立世代同方向且 one-sided p < 0.05；另一個批次調整模型中有 85 個達門檻（與 nominal 105 重疊 75 個）。訊號主要是核糖體/轉譯與粒線體下調，加上先天免疫活化。我也測試了 transcript panel：nested feature selection 的內部敏感度分析 AUC 是 0.83 ± 0.01（apparent fixed-panel 0.83），但外部只有 0.57–0.58；APOE + 年齡 + 性別在 AD 的表現反而較好。我沒有把它包裝成臨床診斷工具，而是如實報告這個限制。
 
 希望有 30 分鐘向您請教：(1) 這個候選簽名在生物學上是否合理；(2) 如何從中選出 16 個基因做 qPCR 獨立驗證；(3) 這份研究適合投學生期刊、研討會或 preprint 嗎？隨信附上一頁摘要與 10 頁簡報，完整論文可再提供。
 

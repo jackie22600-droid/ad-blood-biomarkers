@@ -81,11 +81,13 @@ needed before any candidate is taken seriously.</p>
 134).</li>
 <li><strong>Independent validation:</strong> GSE140829 (AD 204, MCI 134,
 controls 249).</li>
+<li><strong>Total:</strong> 1,304 available; 1,298 included in the
+primary analysis (6 atypical GSE63061 labels excluded).</li>
 <li>Froze the candidate list after GSE63060 + GSE63061; GSE140829 was
 not analyzed until after the freeze.</li>
 <li>limma-style models adjusted for age and sex; fixed-effect
 meta-analysis; ordinal CTL→MCI→AD trend.</li>
-<li>GO/KEGG/Reactome enrichment; ssGSEA leukocyte composition; nested
+<li>GO/KEGG/Reactome enrichment; ssGSEA marker-score analysis; nested
 cross-validated ML; APOE benchmark.</li>
 <li>Sensitivity analyses: SVA, batch, probe collapse, outliers, sex
 discordance.</li>
@@ -106,9 +108,10 @@ prediction of progression.</li>
 <li><strong>Biology:</strong> down-regulated ribosome/translation/RNA
 metabolism and mitochondrial OXPHOS genes; up-regulated neutrophil
 degranulation, innate immune, TNF, and IL-4/IL-13 pathways. M2
-macrophage scores higher in AD in all three cohorts.</li>
-<li><strong>ML reality check:</strong> honest nested feature-selection
-AUC 0.83 ± 0.01 (internal sensitivity analysis; apparent fixed-panel
+macrophage marker scores were higher in AD in all three cohorts; these
+are enrichment scores, not measured cell proportions.</li>
+<li><strong>ML reality check:</strong> internal sensitivity AUC 0.83 ±
+0.01 with feature re-selection inside outer folds (apparent fixed-panel
 0.83), but external AUC only 0.57 (AD) and 0.58 (MCI). APOE + age + sex
 reached 0.67 for AD; the transcript panel added essentially nothing. For
 MCI, the panel added ~0.04 AUC.</li>

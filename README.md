@@ -26,15 +26,18 @@ identify candidate biomarkers for Alzheimer's disease (AD) and mild cognitive im
   validated. This is a cross-sectional MCI association, not prediction of progression.
 - **Biology:** down-regulated ribosome/translation/RNA metabolism and mitochondrial
   OXPHOS genes; up-regulated neutrophil degranulation, innate immune, TNF, and
-  IL-4/IL-13 pathways. M2 macrophage ssGSEA scores higher in AD in all three cohorts.
-- **ML reality check:** honest nested feature-selection CV AUC 0.83 ± 0.01 (apparent
-  fixed-panel 0.83); external AUC 0.57 (AD) and 0.58 (MCI). APOE + age + sex reached
-  0.67 for AD; the panel added essentially nothing.
+  IL-4/IL-13 pathways. M2 macrophage marker scores were higher in AD in all three
+  cohorts; these are enrichment scores, not measured cell proportions.
+- **ML reality check:** internal sensitivity AUC 0.83 ± 0.01 with feature re-selection
+  inside outer training folds (apparent fixed-panel 0.83); external AUC 0.57 (AD) and
+  0.58 (MCI). APOE + age + sex reached 0.67 for AD; the panel added essentially nothing.
 
 The candidate list was frozen with GSE63060 + GSE63061 only; GSE140829 was not analyzed
 for differential expression until after the freeze. The freeze manifest is
-`data/metadata/candidate_freeze_manifest.json`; the candidate table SHA256 is
-`46e8b4c6b5fe4129f40c4dfecc79bd7bbe09d62cbea31b21351f6df0de5c5b4a`.
+`data/metadata/candidate_freeze_manifest.json`.
+
+- **Original freeze (2026-11-29):** `46e8b4c6b5fe4129f40c4dfecc79bd7bbe09d62cbea31b21351f6df0de5c5b4a`
+- **Corrected analysis (2026-11-30; current candidate table):** `9fe95a77cd68bf2dfeb492d86c2312210b42f1be8be8f5866bccde30ad152ec0`
 
 ## Data
 
@@ -43,6 +46,10 @@ for differential expression until after the freeze. The freeze manifest is
 | Discovery | GSE63060 | Illumina HT-12 v3 (GPL6947) | 145 | 80 | 104 | age, sex |
 | Replication | GSE63061 | Illumina HT-12 v4 (GPL10558) | 139 | 109 | 134 | age, sex |
 | Independent validation | GSE140829 | Illumina HT-12 v4 (GPL15988, nuID) | 204 | 134 | 249 | age, sex, APOE, batch |
+
+**A total of 1,304 samples were available; 1,298 were included in the primary analysis**
+after excluding six atypical GSE63061 labels (3 borderline MCI, 1 OTHER, 1 CTL-to-AD,
+1 MCI-to-CTL).
 
 All data are downloaded from NCBI GEO FTP. Raw and large processed matrices are not
 committed.

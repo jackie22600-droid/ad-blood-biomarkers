@@ -134,9 +134,9 @@ for selection.
 - **Training set:** GSE63060 + GSE63061. GSE63061 is part of training/replication, not an
   independent external cohort.
 - **External validation:** GSE140829 only, opened once after the panel is frozen.
-- **Feature selection:** for the honest internal estimate, re-selected inside every outer
-  training fold; no use of validation labels. The external model uses the frozen top-20
-  panel selected from GSE63060 + GSE63061 only.
+- **Feature selection:** for the internal sensitivity analysis, re-selected inside every
+  outer training fold; no use of validation labels. The external model uses the frozen
+  top-20 panel selected from GSE63060 + GSE63061 only.
 - **Primary model:** L2 logistic regression with a C grid. Elastic-net, linear SVM, and
   random forest were planned comparisons but were not used in the final analysis.
 - **Internal estimate:** repeated stratified 5-fold CV (5 repeats) with feature selection

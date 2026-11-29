@@ -151,8 +151,8 @@ Use the corrected **Figure 4** and **Figure 6** as the main visuals:
 
 1. Figure 4 shows that the frozen direction survives from discovery to an independent
    cohort (482 → 142 → 133 → 105 nominal / 85 batch-adjusted; overlap 75).
-2. Figure 6 shows the honest internal estimate and the weak external classifier, with the
-   APOE + age + sex benchmark.
+2. Figure 6 shows the internal sensitivity estimate and the weak external classifier, with
+   the APOE + age + sex benchmark.
 
 This gives the professor a clear narrative: the expression signal is reproducible, but the
 sample-level classifier is not ready for clinical use.
