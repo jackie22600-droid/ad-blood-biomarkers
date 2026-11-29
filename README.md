@@ -67,6 +67,8 @@ committed.
 - `docs/pitch_script.md` — 3-minute oral script
 - `docs/novelty_assessment.md` — honest publication/novelty assessment
 - `docs/reporting_checklists.md` — STROBE/TRIPOD checklists
+- `docs/qpcr_panel_recommendation.md` — 16-gene core qPCR panel, 8 backups, reference genes, and assay checklist
+- `results/tables/panel_recommendation.csv` — panel ranking with meta/validation/batch/MCI statistics
 
 ## Reproduce
 

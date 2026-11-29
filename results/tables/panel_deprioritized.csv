@@ -1,0 +1,17 @@
+Gene,Reason to deprioritize
+ATP5EP2,Pseudogene (ATP5F1EP2); poor qPCR specificity.
+UQCRBP1,Pseudogene-like; not a stable HGNC protein-coding symbol.
+PPIAL4A,Pseudogene-like; poor qPCR specificity.
+RPL36AL,Many processed pseudogenes; use only with exon-junction primers and BLAST.
+RPS27A,Ubiquitin-ribosomal fusion with many pseudogenes; primer design risk.
+HSP90AA1,Multiple pseudogenes/paralogs; primer design risk.
+RPS4X,X-linked; sex effects complicate interpretation.
+CFLAR,Validation one-sided p = 0.46; not robust in GSE140829.
+CYP4F3,Validation p = 0.10; MCI meta FDR = 0.85.
+ATP6V1D,Validation p = 0.34; batch p = 0.49.
+ATP6V1E1,Validation p = 0.20; batch p = 0.38.
+NDUFB3,Validation p = 0.12; batch p = 0.26.
+CLC,Validation p = 0.20.
+ANXA1,Validation p = 0.081; batch p = 0.38.
+GZMA,Validation p = 0.24.
+MYL6,Validation p = 0.11; batch p = 0.29.
