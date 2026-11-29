@@ -164,7 +164,8 @@ for selection.
 - **Replicated candidates:** 142
 - **Early candidates:** 131
 - **Candidate table SHA256:** `46e8b4c6b5fe4129f40c4dfecc79bd7bbe09d62cbea31b21351f6df0de5c5b4a`
-- **Git commit:** pending local commit (the manifest records SHA256 regardless).
+- **Git commit:** `5221b2cdb546c13376ab1cc3641e82f2cac01870`
+- **Git tag:** `freeze-2026-11-29`
 - **Manifest:** `data/metadata/candidate_freeze_manifest.json`
 
 ## Deviations

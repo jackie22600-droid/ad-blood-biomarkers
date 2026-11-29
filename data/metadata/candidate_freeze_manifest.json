@@ -1,6 +1,6 @@
 {
   "created_utc": "2026-11-29T14:29:47.481308+00:00",
-  "git_commit": null,
+  "git_commit": "5221b2cdb546c13376ab1cc3641e82f2cac01870",
   "cohorts_used_for_selection": [
     "GSE63060",
     "GSE63061"
@@ -29,5 +29,6 @@
     "GSE63061_trend": "fab105bc00bccf32663656278ab3dfff22e37cc132b14a3ee302b9d606b2ae33"
   },
   "candidate_table_sha256": "46e8b4c6b5fe4129f40c4dfecc79bd7bbe09d62cbea31b21351f6df0de5c5b4a",
-  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "git_tag": "freeze-2026-11-29"
 }
